@@ -1,0 +1,1985 @@
+{
+ "research_project": {
+  "work": "research_project",
+  "intro": "For researchers shaping a study before coding: map your readings, challenge assumptions, and lock down clear decisions.",
+  "nodes": [
+   {
+    "id": "start",
+    "type": "start",
+    "col": 0,
+    "label": "I am shaping a new research project"
+   },
+   {
+    "id": "q_start",
+    "type": "ask",
+    "col": 0,
+    "label": "What do you have right now?"
+   },
+   {
+    "id": "map_notes",
+    "type": "step",
+    "col": 1,
+    "label": "Map your papers and notes",
+    "cand": [
+     [
+      "graphify",
+      "build"
+     ],
+     [
+      "showme",
+      "show-me"
+     ]
+    ],
+    "tip": "See how themes, methods, and readings connect before you decide what question to pursue.",
+    "example": "{cmd} then ask: which papers in my reading folder share the same method?"
+   },
+   {
+    "id": "frame_idea",
+    "type": "step",
+    "col": 1,
+    "label": "Name and frame the problem",
+    "cand": [
+     [
+      "pstack",
+      "reframe"
+     ],
+     [
+      "matt",
+      "research"
+     ],
+     [
+      "showme",
+      "show-me"
+     ]
+    ],
+    "tip": "Find standard terms and prior literature before committing weeks to a vague research question.",
+    "example": "{cmd} What research field studies bias when survey participants drop out after week two?"
+   },
+   {
+    "id": "study_topic",
+    "type": "step",
+    "col": 1,
+    "label": "Learn the background step by step",
+    "cand": [
+     [
+      "matt",
+      "teach"
+     ],
+     [
+      "pstack",
+      "teach"
+     ],
+     [
+      "showme",
+      "show-me"
+     ]
+    ],
+    "tip": "Build solid understanding in a dedicated study folder instead of skimming dense methods.",
+    "example": "{cmd} Explain how a hidden Markov model works using a simple weather example."
+   },
+   {
+    "id": "grill_plan",
+    "type": "step",
+    "col": 2,
+    "label": "Stress-test your research plan",
+    "cand": [
+     [
+      "matt",
+      "grill-me"
+     ],
+     [
+      "matt",
+      "grilling"
+     ],
+     [
+      "pstack",
+      "sharpen"
+     ],
+     [
+      "pstack",
+      "in-your-own-words"
+     ]
+    ],
+    "tip": "Uncover hidden assumptions, missing controls, and fuzzy goals before you start building or collecting data.",
+    "example": "{cmd} Test my study plan comparing two tutoring methods across four undergraduate sections."
+   },
+   {
+    "id": "save_decisions",
+    "type": "step",
+    "col": 2,
+    "label": "Record agreed terms and choices",
+    "cand": [
+     [
+      "matt",
+      "grill-with-docs"
+     ],
+     [
+      "matt",
+      "domain-modeling"
+     ],
+     [
+      "pstack",
+      "show-me-your-work"
+     ],
+     [
+      "showme",
+      "show-me"
+     ]
+    ],
+    "tip": "Keep definitions and hard-to-undo study choices written down so later sessions stay consistent.",
+    "example": "{cmd} Save our variable definitions, inclusion rules, and design choices in one project note."
+   },
+   {
+    "id": "q_gaps",
+    "type": "ask",
+    "col": 4,
+    "label": "Did a weak assumption or open question appear?"
+   },
+   {
+    "id": "check_premise",
+    "type": "step",
+    "col": 4,
+    "label": "Challenge your core assumption",
+    "cand": [
+     [
+      "pstack",
+      "principle-attack-the-premise"
+     ],
+     [
+      "matt",
+      "grilling"
+     ],
+     [
+      "pstack",
+      "principle-redesign-from-first-principles"
+     ]
+    ],
+    "tip": "Write down the main belief behind your design and test whether it actually holds.",
+    "example": "{cmd} Check whether assuming independent errors still holds when students share the same lab."
+   },
+   {
+    "id": "write_questions",
+    "type": "step",
+    "col": 4,
+    "label": "Draft questions for a colleague",
+    "cand": [
+     [
+      "matt",
+      "to-questionnaire"
+     ],
+     [
+      "pstack",
+      "sharpen"
+     ],
+     [
+      "pstack",
+      "in-your-own-words"
+     ]
+    ],
+    "tip": "Turn open methodological doubts into a short, focused note an advisor can answer quickly.",
+    "example": "{cmd} Draft four brief questions for my advisor on choosing a baseline control group."
+   },
+   {
+    "id": "polish_notes",
+    "type": "step",
+    "col": 5,
+    "label": "Tighten your written research notes",
+    "cand": [
+     [
+      "pstack",
+      "unslop"
+     ],
+     [
+      "matt",
+      "wait-what"
+     ]
+    ],
+    "tip": "Cut robotic filler and vague phrasing so your proposal reads cleanly while keeping technical terms intact.",
+    "example": "{cmd} Rewrite the study rationale above in plain English without filler phrases."
+   },
+   {
+    "id": "save_handoff",
+    "type": "step",
+    "col": 5,
+    "label": "Save a clean session summary",
+    "cand": [
+     [
+      "matt",
+      "handoff"
+     ],
+     [
+      "pstack",
+      "ketchup"
+     ]
+    ],
+    "tip": "Capture what you decided and what remains open so your next session starts smoothly.",
+    "example": "{cmd} Summarize our study plan, agreed terms, and next reading tasks for tomorrow."
+   },
+   {
+    "id": "done",
+    "type": "end",
+    "col": 5,
+    "label": "Your research plan and open questions are clear"
+   }
+  ],
+  "edges": [
+   [
+    "start",
+    "q_start",
+    ""
+   ],
+   [
+    "q_start",
+    "map_notes",
+    "papers or notes"
+   ],
+   [
+    "q_start",
+    "frame_idea",
+    "a fuzzy idea"
+   ],
+   [
+    "q_start",
+    "study_topic",
+    "a new topic"
+   ],
+   [
+    "map_notes",
+    "grill_plan",
+    ""
+   ],
+   [
+    "frame_idea",
+    "grill_plan",
+    ""
+   ],
+   [
+    "study_topic",
+    "grill_plan",
+    ""
+   ],
+   [
+    "grill_plan",
+    "save_decisions",
+    ""
+   ],
+   [
+    "save_decisions",
+    "q_gaps",
+    ""
+   ],
+   [
+    "q_gaps",
+    "check_premise",
+    "assumption looks shaky"
+   ],
+   [
+    "q_gaps",
+    "write_questions",
+    "need colleague input"
+   ],
+   [
+    "q_gaps",
+    "polish_notes",
+    "plan looks solid"
+   ],
+   [
+    "check_premise",
+    "grill_plan",
+    ""
+   ],
+   [
+    "write_questions",
+    "save_handoff",
+    ""
+   ],
+   [
+    "polish_notes",
+    "save_handoff",
+    ""
+   ],
+   [
+    "save_handoff",
+    "done",
+    ""
+   ]
+  ],
+  "skip": [
+   [
+    "matt",
+    "implement-spec",
+    "Spawns a team of coding helpers; burns usage limits before you have code to build."
+   ],
+   [
+    "matt",
+    "to-spec",
+    "Forces long lists of software user stories, producing bloated text that poorly fits research plans."
+   ],
+   [
+    "pstack",
+    "principle-never-block-on-the-human",
+    "Lets Claude guess on open study choices without asking, which can silently derail your design."
+   ],
+   [
+    "pstack",
+    "recall",
+    "Hardcodes Cursor chat folders and Mac/Linux commands, so it breaks in Claude Code on Windows."
+   ]
+  ]
+ },
+ "research_code": {
+  "work": "research_code",
+  "intro": "For scripts, simulations, and notebooks you plan to report: understand first, make small tested edits, and verify every result.",
+  "nodes": [
+   {
+    "id": "start",
+    "type": "start",
+    "col": 0,
+    "label": "I need to write or fix analysis code"
+   },
+   {
+    "id": "q_start",
+    "type": "ask",
+    "col": 0,
+    "label": "What are you starting from today?"
+   },
+   {
+    "id": "map_code",
+    "type": "step",
+    "col": 1,
+    "label": "Map how the code works",
+    "cand": [
+     [
+      "graphify",
+      "build"
+     ],
+     [
+      "pstack",
+      "how"
+     ],
+     [
+      "pstack",
+      "teach"
+     ],
+     [
+      "showme",
+      "show-me"
+     ]
+    ],
+    "tip": "Trace where data is cleaned and tables are written before editing unfamiliar scripts or notebooks.",
+    "example": "{cmd} then ask: where does `clean_data.py` drop missing rows before saving `summary.csv`?"
+   },
+   {
+    "id": "plan_change",
+    "type": "step",
+    "col": 2,
+    "label": "Plan the method and code changes",
+    "cand": [
+     [
+      "matt",
+      "grill-with-docs"
+     ],
+     [
+      "matt",
+      "grilling"
+     ],
+     [
+      "pstack",
+      "sharpen"
+     ],
+     [
+      "pstack",
+      "architect"
+     ]
+    ],
+    "tip": "Settle statistical choices, data shapes, and edge cases before Claude writes any analysis code.",
+    "example": "{cmd} Plan how to add bootstrap intervals to `fit_model.py` without changing existing outputs."
+   },
+   {
+    "id": "q_build_kind",
+    "type": "ask",
+    "col": 2,
+    "label": "Is this a long pipeline or small edit?"
+   },
+   {
+    "id": "build_tested",
+    "type": "step",
+    "col": 3,
+    "label": "Build small steps with tests",
+    "cand": [
+     [
+      "matt",
+      "tdd"
+     ],
+     [
+      "pstack",
+      "principle-laziness-protocol"
+     ],
+     [
+      "pstack",
+      "poteto-mode"
+     ],
+     [
+      "matt",
+      "implement"
+     ]
+    ],
+    "tip": "Write a real test for each small calculation so silent math errors get caught immediately.",
+    "example": "{cmd} Add a function in `metrics.py` that computes weighted F1 and handles zero weights."
+   },
+   {
+    "id": "build_pipeline",
+    "type": "step",
+    "col": 3,
+    "label": "Make pipelines safe to rerun",
+    "cand": [
+     [
+      "pstack",
+      "principle-make-operations-idempotent"
+     ],
+     [
+      "pstack",
+      "principle-separate-before-serializing-shared-state"
+     ],
+     [
+      "matt",
+      "tdd"
+     ],
+     [
+      "matt",
+      "codebase-design"
+     ]
+    ],
+    "tip": "Keep long data runs and parallel jobs from corrupting files when a run restarts.",
+    "example": "{cmd} Update `run_sweep.py` so each parameter seed writes its own file and resumes cleanly."
+   },
+   {
+    "id": "diagnose_bug",
+    "type": "step",
+    "col": 3,
+    "label": "Prove and fix the bug",
+    "cand": [
+     [
+      "matt",
+      "diagnosing-bugs"
+     ],
+     [
+      "pstack",
+      "tdd"
+     ],
+     [
+      "pstack",
+      "principle-fix-root-causes"
+     ],
+     [
+      "pstack",
+      "principle-attack-the-premise"
+     ]
+    ],
+    "tip": "Reproduce the fault on a tiny input first so you fix the cause, not symptoms.",
+    "example": "{cmd} Find why `solver.py` returns NaN when the step size drops below 0.001."
+   },
+   {
+    "id": "q_check_kind",
+    "type": "ask",
+    "col": 4,
+    "label": "Are you reporting timing or accuracy numbers?"
+   },
+   {
+    "id": "verify_run",
+    "type": "step",
+    "col": 4,
+    "label": "Run code and check side effects",
+    "cand": [
+     [
+      "pstack",
+      "blast-radius"
+     ],
+     [
+      "pstack",
+      "principle-prove-it-works"
+     ],
+     [
+      "matt",
+      "code-review"
+     ],
+     [
+      "pstack",
+      "interrogate"
+     ]
+    ],
+    "tip": "Run real sample data and check whether your edit quietly broke another script or figure.",
+    "example": "{cmd} Check if changing `normalize.py` altered any outputs in `make_figures.py` on sample data."
+   },
+   {
+    "id": "audit_numbers",
+    "type": "step",
+    "col": 4,
+    "label": "Fact-check numbers you will report",
+    "cand": [
+     [
+      "pstack",
+      "benchmark-checklist"
+     ],
+     [
+      "pstack",
+      "principle-explain-the-number"
+     ],
+     [
+      "matt",
+      "diagnosing-bugs"
+     ],
+     [
+      "pstack",
+      "show-me-your-work"
+     ]
+    ],
+    "tip": "Check baselines, variance, and measurement traps before putting speed or accuracy gains into a paper.",
+    "example": "{cmd} Verify our 3x speedup claim in `bench_matrix.py` across five repeats and warm starts."
+   },
+   {
+    "id": "q_pass",
+    "type": "ask",
+    "col": 4,
+    "label": "Did every check pass and match expectations?"
+   },
+   {
+    "id": "doc_repro",
+    "type": "step",
+    "col": 5,
+    "label": "Document steps to reproduce results",
+    "cand": [
+     [
+      "pstack",
+      "technical-writing"
+     ],
+     [
+      "matt",
+      "handoff"
+     ],
+     [
+      "matt",
+      "writing-for-agents"
+     ]
+    ],
+    "tip": "Write clear rerun steps and project rules while the commands and parameters are still fresh.",
+    "example": "{cmd} Update `README.md` with the exact commands and seeds to reproduce Table 2."
+   },
+   {
+    "id": "done",
+    "type": "end",
+    "col": 5,
+    "label": "Results reproduce and your changes are saved"
+   }
+  ],
+  "edges": [
+   [
+    "start",
+    "q_start",
+    ""
+   ],
+   [
+    "q_start",
+    "map_code",
+    "existing code"
+   ],
+   [
+    "q_start",
+    "plan_change",
+    "a new script"
+   ],
+   [
+    "q_start",
+    "diagnose_bug",
+    "a bug or wrong number"
+   ],
+   [
+    "map_code",
+    "plan_change",
+    ""
+   ],
+   [
+    "plan_change",
+    "q_build_kind",
+    ""
+   ],
+   [
+    "q_build_kind",
+    "build_pipeline",
+    "long pipeline or simulation"
+   ],
+   [
+    "q_build_kind",
+    "build_tested",
+    "small script or edit"
+   ],
+   [
+    "build_pipeline",
+    "q_check_kind",
+    ""
+   ],
+   [
+    "build_tested",
+    "q_check_kind",
+    ""
+   ],
+   [
+    "diagnose_bug",
+    "q_check_kind",
+    ""
+   ],
+   [
+    "q_check_kind",
+    "audit_numbers",
+    "yes, audit numbers"
+   ],
+   [
+    "q_check_kind",
+    "verify_run",
+    "no, check code"
+   ],
+   [
+    "audit_numbers",
+    "q_pass",
+    ""
+   ],
+   [
+    "verify_run",
+    "q_pass",
+    ""
+   ],
+   [
+    "q_pass",
+    "diagnose_bug",
+    "bug found"
+   ],
+   [
+    "q_pass",
+    "plan_change",
+    "wrong approach"
+   ],
+   [
+    "q_pass",
+    "doc_repro",
+    "yes, results hold"
+   ],
+   [
+    "doc_repro",
+    "done",
+    ""
+   ]
+  ],
+  "skip": [
+   [
+    "pstack",
+    "no-comments",
+    "Strips comments aggressively and can delete equations, paper citations, units, and math notes."
+   ],
+   [
+    "matt",
+    "implement-spec",
+    "Spawns many coding helpers at once; burns usage limits and overwhelms small analysis scripts."
+   ],
+   [
+    "pstack",
+    "principle-never-block-on-the-human",
+    "Lets Claude guess on data-cleaning or statistical choices without asking, risking silent errors."
+   ],
+   [
+    "matt",
+    "to-spec",
+    "Demands long lists of software user stories that fit algorithms and data pipelines poorly."
+   ]
+  ]
+ },
+ "demo_app": {
+  "work": "demo_app",
+  "intro": "For a small web demo you show people within a few days: settle what to show, build the smallest version, then click through it yourself.",
+  "nodes": [
+   {
+    "id": "start",
+    "type": "start",
+    "col": 0,
+    "label": "I have an idea to demo"
+   },
+   {
+    "id": "q_clear",
+    "type": "ask",
+    "col": 1,
+    "label": "Can you describe the demo in two sentences?"
+   },
+   {
+    "id": "grill",
+    "type": "step",
+    "col": 1,
+    "label": "Pin down what to show",
+    "cand": [
+     [
+      "matt",
+      "grill-me"
+     ],
+     [
+      "matt",
+      "grilling"
+     ],
+     [
+      "pstack",
+      "in-your-own-words"
+     ],
+     [
+      "pstack",
+      "sharpen"
+     ]
+    ],
+    "tip": "A demo fails when it tries to show everything. Answer the questions until one clear story is left.",
+    "example": "{cmd} I want a page that lets my lab group explore our survey results."
+   },
+   {
+    "id": "q_look",
+    "type": "ask",
+    "col": 2,
+    "label": "Does the demo depend mostly on how it looks?"
+   },
+   {
+    "id": "mockups",
+    "type": "step",
+    "col": 2,
+    "label": "Try a few screen designs",
+    "cand": [
+     [
+      "emil",
+      "prototype"
+     ],
+     [
+      "matt",
+      "prototype"
+     ],
+     [
+      "pstack",
+      "principle-experience-first"
+     ]
+    ],
+    "tip": "Comparing a few working versions beats guessing. Pick one quickly; endless tweaking eats the few days you have.",
+    "example": "{cmd} for a one-page site showing our survey results; I want layouts to compare."
+   },
+   {
+    "id": "plan_small",
+    "type": "step",
+    "col": 2,
+    "label": "Plan the smallest working version",
+    "cand": [
+     [
+      "pstack",
+      "principle-laziness-protocol"
+     ],
+     [
+      "pstack",
+      "architect"
+     ],
+     [
+      "matt",
+      "prototype"
+     ]
+    ],
+    "tip": "Decide the one thing that must work live. Everything else can be faked or left out.",
+    "example": "{cmd} for a page that loads `results.csv` and answers one question with a chart."
+   },
+   {
+    "id": "build",
+    "type": "step",
+    "col": 3,
+    "label": "Build the demo",
+    "cand": [
+     [
+      "matt",
+      "implement"
+     ],
+     [
+      "pstack",
+      "poteto-mode"
+     ],
+     [
+      "emil",
+      "pick-ui-library"
+     ],
+     [
+      "emil",
+      "emil-design-eng"
+     ]
+    ],
+    "tip": "Work on a separate branch: some build skills save a version in git without asking.",
+    "example": "{cmd} for the page that loads `results.csv` and shows one chart with a year filter."
+   },
+   {
+    "id": "fix",
+    "type": "step",
+    "col": 3,
+    "label": "Track down the bug",
+    "cand": [
+     [
+      "matt",
+      "diagnosing-bugs"
+     ],
+     [
+      "pstack",
+      "tdd"
+     ],
+     [
+      "pstack",
+      "principle-fix-root-causes"
+     ]
+    ],
+    "tip": "Make the bug happen on purpose first, then fix the cause, not the symptom shown on screen.",
+    "example": "{cmd} the chart goes blank when I pick the year 2021."
+   },
+   {
+    "id": "check",
+    "type": "step",
+    "col": 4,
+    "label": "Click through it like a visitor",
+    "cand": [
+     [
+      "pstack",
+      "principle-prove-it-works"
+     ],
+     [
+      "emil",
+      "break-ui"
+     ],
+     [
+      "matt",
+      "code-review"
+     ]
+    ],
+    "tip": "Open the real page before calling it done. Also try messy, worst-case text and empty data.",
+    "example": "{cmd} on the survey page: check it loads, filters work and empty answers do not break it."
+   },
+   {
+    "id": "q_works",
+    "type": "ask",
+    "col": 4,
+    "label": "Does it work from start to finish?"
+   },
+   {
+    "id": "q_phone",
+    "type": "ask",
+    "col": 4,
+    "label": "Will people open it on a phone?"
+   },
+   {
+    "id": "phone",
+    "type": "step",
+    "col": 4,
+    "label": "Make it work on phones",
+    "cand": [
+     [
+      "emil",
+      "mobile-native"
+     ]
+    ],
+    "tip": "Test on a real phone over your local network. The iPhone inspector tool does not run on Windows.",
+    "example": "{cmd} the survey page: text is tiny and the chart spills off the screen on phones."
+   },
+   {
+    "id": "explain",
+    "type": "step",
+    "col": 5,
+    "label": "Explain how the demo works",
+    "cand": [
+     [
+      "showme",
+      "show-me"
+     ],
+     [
+      "pstack",
+      "technical-writing"
+     ],
+     [
+      "matt",
+      "pr"
+     ]
+    ],
+    "tip": "A picture or short note helps people follow the demo. On Windows, open any saved HTML file yourself.",
+    "example": "{cmd} for the demo folder: what it shows, how data flows, and what is faked."
+   },
+   {
+    "id": "done",
+    "type": "end",
+    "col": 5,
+    "label": "People can open and use the demo"
+   }
+  ],
+  "edges": [
+   [
+    "start",
+    "q_clear",
+    ""
+   ],
+   [
+    "q_clear",
+    "grill",
+    "not yet"
+   ],
+   [
+    "q_clear",
+    "q_look",
+    "yes"
+   ],
+   [
+    "grill",
+    "q_look",
+    ""
+   ],
+   [
+    "q_look",
+    "mockups",
+    "yes, the look"
+   ],
+   [
+    "q_look",
+    "plan_small",
+    "no, the logic"
+   ],
+   [
+    "mockups",
+    "build",
+    ""
+   ],
+   [
+    "plan_small",
+    "build",
+    ""
+   ],
+   [
+    "build",
+    "check",
+    ""
+   ],
+   [
+    "check",
+    "q_works",
+    ""
+   ],
+   [
+    "q_works",
+    "q_phone",
+    "yes"
+   ],
+   [
+    "q_works",
+    "fix",
+    "a bug"
+   ],
+   [
+    "q_works",
+    "mockups",
+    "it looks wrong"
+   ],
+   [
+    "fix",
+    "check",
+    ""
+   ],
+   [
+    "q_phone",
+    "phone",
+    "yes"
+   ],
+   [
+    "q_phone",
+    "explain",
+    "no"
+   ],
+   [
+    "phone",
+    "explain",
+    ""
+   ],
+   [
+    "explain",
+    "done",
+    ""
+   ]
+  ],
+  "skip": [
+   [
+    "matt",
+    "implement-spec",
+    "Launches a team of AI helpers; far too much usage for a few-day demo."
+   ],
+   [
+    "matt",
+    "to-tickets",
+    "Needs setup and makes one issue per task; too much overhead for a small demo."
+   ],
+   [
+    "emil",
+    "review-animations",
+    "Flags by default and often blocks working demo code over small motion details."
+   ],
+   [
+    "pstack",
+    "arena",
+    "Runs several AI helpers on one design; its default models break in Claude Code."
+   ]
+  ]
+ },
+ "hackathon": {
+  "work": "hackathon",
+  "intro": "For a one- or two-day hackathon where a live working demo matters more than tidy code.",
+  "nodes": [
+   {
+    "id": "start",
+    "type": "start",
+    "col": 0,
+    "label": "I need a working demo fast"
+   },
+   {
+    "id": "q_scope",
+    "type": "ask",
+    "col": 0,
+    "label": "Is the demo idea narrow enough already?"
+   },
+   {
+    "id": "scope",
+    "type": "step",
+    "col": 2,
+    "label": "Cut scope to one demo",
+    "cand": [
+     [
+      "matt",
+      "grill-me"
+     ],
+     [
+      "pstack",
+      "sharpen"
+     ],
+     [
+      "pstack",
+      "in-your-own-words"
+     ]
+    ],
+    "tip": "Trim your idea to one small demo before coding so you finish before judging starts.",
+    "example": "{cmd} cut our campus food-waste app down to one two-minute live demo"
+   },
+   {
+    "id": "q_kind",
+    "type": "ask",
+    "col": 2,
+    "label": "Are you building web screens?"
+   },
+   {
+    "id": "ui_lib",
+    "type": "step",
+    "col": 2,
+    "label": "Pick ready-made web parts",
+    "cand": [
+     [
+      "emil",
+      "pick-ui-library"
+     ],
+     [
+      "matt",
+      "research"
+     ],
+     [
+      "pstack",
+      "reframe"
+     ]
+    ],
+    "tip": "Use a trusted library for charts or menus instead of wasting hours building them yourself.",
+    "example": "{cmd} choose a chart and map library for our student transit web app"
+   },
+   {
+    "id": "proto",
+    "type": "step",
+    "col": 3,
+    "label": "Build a quick web mockup",
+    "cand": [
+     [
+      "matt",
+      "prototype"
+     ],
+     [
+      "emil",
+      "prototype"
+     ],
+     [
+      "emil",
+      "emil-design-eng"
+     ],
+     [
+      "pstack",
+      "principle-laziness-protocol"
+     ]
+    ],
+    "tip": "A clickable screen you can test early beats a tidy design you never finish.",
+    "example": "{cmd} build a clickable dashboard showing live campus air-quality readings"
+   },
+   {
+    "id": "build",
+    "type": "step",
+    "col": 3,
+    "label": "Build the smallest working slice",
+    "cand": [
+     [
+      "pstack",
+      "principle-laziness-protocol"
+     ],
+     [
+      "pstack",
+      "principle-never-block-on-the-human"
+     ],
+     [
+      "matt",
+      "implement"
+     ]
+    ],
+    "tip": "Keep changes tiny and move fast; a working path matters more than clean structure today.",
+    "example": "{cmd} write a Python script that flags unusual lab sensor readings from CSV"
+   },
+   {
+    "id": "verify",
+    "type": "step",
+    "col": 4,
+    "label": "Run the demo end to end",
+    "cand": [
+     [
+      "pstack",
+      "principle-prove-it-works"
+     ]
+    ],
+    "tip": "Run the full demo with real sample data so it does not crash during judging.",
+    "example": "{cmd} run our air-quality demo from CSV upload to final chart output"
+   },
+   {
+    "id": "q_works",
+    "type": "ask",
+    "col": 4,
+    "label": "Does the live demo run cleanly?"
+   },
+   {
+    "id": "unstick",
+    "type": "step",
+    "col": 3,
+    "label": "Break out of a bug loop",
+    "cand": [
+     [
+      "pstack",
+      "principle-attack-the-premise"
+     ],
+     [
+      "matt",
+      "diagnosing-bugs"
+     ],
+     [
+      "pstack",
+      "tdd"
+     ]
+    ],
+    "tip": "Test your main assumption instead of losing an hour retrying the same broken fix.",
+    "example": "{cmd} our transit chart stays blank even though the CSV loads"
+   },
+   {
+    "id": "polish",
+    "type": "step",
+    "col": 4,
+    "label": "Polish the main demo screens",
+    "cand": [
+     [
+      "emil",
+      "emil-design-eng"
+     ],
+     [
+      "emil",
+      "animate"
+     ],
+     [
+      "pstack",
+      "principle-experience-first"
+     ]
+    ],
+    "tip": "Spend spare time on the main screen judges will click, not hidden background code.",
+    "example": "{cmd} tidy spacing and smooth the popup transition on our main alert card"
+   },
+   {
+    "id": "pitch",
+    "type": "step",
+    "col": 5,
+    "label": "Explain the demo clearly",
+    "cand": [
+     [
+      "showme",
+      "show-me"
+     ],
+     [
+      "pstack",
+      "unslop"
+     ],
+     [
+      "matt",
+      "wait-what"
+     ]
+    ],
+    "tip": "A simple diagram or plain summary helps judges grasp your project in two minutes.",
+    "example": "{cmd} make our two-minute demo explanation clear for non-technical judges"
+   },
+   {
+    "id": "done",
+    "type": "end",
+    "col": 5,
+    "label": "Working demo ready to present"
+   }
+  ],
+  "edges": [
+   [
+    "start",
+    "q_scope",
+    ""
+   ],
+   [
+    "q_scope",
+    "scope",
+    "no"
+   ],
+   [
+    "q_scope",
+    "q_kind",
+    "yes"
+   ],
+   [
+    "scope",
+    "q_kind",
+    ""
+   ],
+   [
+    "q_kind",
+    "ui_lib",
+    "yes"
+   ],
+   [
+    "q_kind",
+    "build",
+    "no"
+   ],
+   [
+    "ui_lib",
+    "proto",
+    ""
+   ],
+   [
+    "proto",
+    "verify",
+    ""
+   ],
+   [
+    "build",
+    "verify",
+    ""
+   ],
+   [
+    "verify",
+    "q_works",
+    ""
+   ],
+   [
+    "q_works",
+    "unstick",
+    "no"
+   ],
+   [
+    "unstick",
+    "verify",
+    ""
+   ],
+   [
+    "q_works",
+    "polish",
+    "yes, rough look"
+   ],
+   [
+    "q_works",
+    "pitch",
+    "yes, ready"
+   ],
+   [
+    "polish",
+    "pitch",
+    ""
+   ],
+   [
+    "pitch",
+    "done",
+    ""
+   ]
+  ],
+  "skip": [
+   [
+    "matt",
+    "tdd",
+    "Test-first coding slows you down when a working demo matters more than tidy code."
+   ],
+   [
+    "pstack",
+    "poteto-mode",
+    "Its strict 22-plan workflow and extra checks burn too much time for a short demo."
+   ],
+   [
+    "graphify",
+    "build",
+    "Mapping the whole folder takes time and usage limits you do not have today."
+   ],
+   [
+    "emil",
+    "review-animations",
+    "Its strict checklist blocks practical demo screens over minor motion polish rules."
+   ]
+  ]
+ },
+ "production_app": {
+  "work": "production_app",
+  "intro": "For software other people rely on: understand the code first, agree the change, build it with tests, and check what else it touches.",
+  "nodes": [
+   {
+    "id": "start",
+    "type": "start",
+    "col": 0,
+    "label": "I need to change working software"
+   },
+   {
+    "id": "q_known",
+    "type": "ask",
+    "col": 1,
+    "label": "Do you know this part of the code well?"
+   },
+   {
+    "id": "map",
+    "type": "step",
+    "col": 1,
+    "label": "Learn how the code works",
+    "cand": [
+     [
+      "pstack",
+      "how"
+     ],
+     [
+      "graphify",
+      "build"
+     ],
+     [
+      "pstack",
+      "why"
+     ],
+     [
+      "showme",
+      "show-me"
+     ]
+    ],
+    "tip": "Know what the code does, and why, before you change something other people depend on.",
+    "example": "{cmd} and ask: where does the app check that an uploaded file is valid?"
+   },
+   {
+    "id": "q_kind",
+    "type": "ask",
+    "col": 1,
+    "label": "Is this a bug fix or a new feature?"
+   },
+   {
+    "id": "grill",
+    "type": "step",
+    "col": 2,
+    "label": "Agree what to build",
+    "cand": [
+     [
+      "matt",
+      "grill-with-docs"
+     ],
+     [
+      "matt",
+      "grilling"
+     ],
+     [
+      "pstack",
+      "in-your-own-words"
+     ],
+     [
+      "pstack",
+      "sharpen"
+     ]
+    ],
+    "tip": "Settle terms and decisions before coding, and write them down for whoever maintains this later.",
+    "example": "{cmd} I want users to export their results as a spreadsheet file."
+   },
+   {
+    "id": "design",
+    "type": "step",
+    "col": 2,
+    "label": "Choose the design",
+    "cand": [
+     [
+      "pstack",
+      "architect"
+     ],
+     [
+      "matt",
+      "codebase-design"
+     ],
+     [
+      "matt",
+      "domain-modeling"
+     ],
+     [
+      "pstack",
+      "principle-foundational-thinking"
+     ]
+    ],
+    "tip": "Check where the change touches other code, sketch two options, and pick the cleaner one.",
+    "example": "{cmd} for adding spreadsheet export next to the existing CSV download."
+   },
+   {
+    "id": "q_size",
+    "type": "ask",
+    "col": 2,
+    "label": "Will this take more than a day?"
+   },
+   {
+    "id": "tickets",
+    "type": "step",
+    "col": 2,
+    "label": "Split it into small tasks",
+    "cand": [
+     [
+      "matt",
+      "to-tickets"
+     ],
+     [
+      "matt",
+      "to-spec"
+     ],
+     [
+      "pstack",
+      "principle-sequence-verifiable-units"
+     ]
+    ],
+    "tip": "Small steps that each work and pass tests are easier to review. The matt route needs its setup skill first.",
+    "example": "{cmd} for the spreadsheet export plan we just agreed."
+   },
+   {
+    "id": "build",
+    "type": "step",
+    "col": 3,
+    "label": "Build it test first",
+    "cand": [
+     [
+      "matt",
+      "tdd"
+     ],
+     [
+      "pstack",
+      "poteto-mode"
+     ],
+     [
+      "matt",
+      "implement"
+     ]
+    ],
+    "tip": "Write a real test before each small piece. Use a separate branch, since some skills save versions in git without asking.",
+    "example": "{cmd} the first task: export one user's results as a spreadsheet file."
+   },
+   {
+    "id": "bug",
+    "type": "step",
+    "col": 3,
+    "label": "Pin the bug with a test",
+    "cand": [
+     [
+      "matt",
+      "diagnosing-bugs"
+     ],
+     [
+      "pstack",
+      "tdd"
+     ],
+     [
+      "pstack",
+      "principle-fix-root-causes"
+     ]
+    ],
+    "tip": "Write a test that fails because of the bug and passes after the fix, so the old bug stays fixed.",
+    "example": "{cmd} uploads over 10 MB fail with no error message for the user."
+   },
+   {
+    "id": "check",
+    "type": "step",
+    "col": 4,
+    "label": "Check what else might break",
+    "cand": [
+     [
+      "pstack",
+      "blast-radius"
+     ],
+     [
+      "matt",
+      "code-review"
+     ],
+     [
+      "pstack",
+      "principle-prove-it-works"
+     ],
+     [
+      "pstack",
+      "interrogate"
+     ]
+    ],
+    "tip": "Other people rely on this code. Prove the change is safe by running real code, not only reading it.",
+    "example": "{cmd} on my changes to the upload code before I share them."
+   },
+   {
+    "id": "q_ok",
+    "type": "ask",
+    "col": 4,
+    "label": "Did the checks find any problems?"
+   },
+   {
+    "id": "pr",
+    "type": "step",
+    "col": 5,
+    "label": "Open a pull request",
+    "cand": [
+     [
+      "matt",
+      "pr"
+     ],
+     [
+      "pstack",
+      "technical-writing"
+     ]
+    ],
+    "tip": "Say what changed, show proof it works, and name the risks so reviewers can judge it.",
+    "example": "{cmd} for the spreadsheet export: what changed, how I tested it, and known risks."
+   },
+   {
+    "id": "done",
+    "type": "end",
+    "col": 5,
+    "label": "Change merged after review, tests passing"
+   }
+  ],
+  "edges": [
+   [
+    "start",
+    "q_known",
+    ""
+   ],
+   [
+    "q_known",
+    "map",
+    "no"
+   ],
+   [
+    "q_known",
+    "q_kind",
+    "yes"
+   ],
+   [
+    "map",
+    "q_kind",
+    ""
+   ],
+   [
+    "q_kind",
+    "bug",
+    "a bug"
+   ],
+   [
+    "q_kind",
+    "grill",
+    "a new feature"
+   ],
+   [
+    "grill",
+    "design",
+    ""
+   ],
+   [
+    "design",
+    "q_size",
+    ""
+   ],
+   [
+    "q_size",
+    "tickets",
+    "yes"
+   ],
+   [
+    "q_size",
+    "build",
+    "no"
+   ],
+   [
+    "tickets",
+    "build",
+    ""
+   ],
+   [
+    "build",
+    "check",
+    ""
+   ],
+   [
+    "bug",
+    "check",
+    ""
+   ],
+   [
+    "check",
+    "q_ok",
+    ""
+   ],
+   [
+    "q_ok",
+    "build",
+    "a missing piece"
+   ],
+   [
+    "q_ok",
+    "bug",
+    "a new bug"
+   ],
+   [
+    "q_ok",
+    "pr",
+    "no"
+   ],
+   [
+    "pr",
+    "done",
+    ""
+   ]
+  ],
+  "skip": [
+   [
+    "matt",
+    "implement-spec",
+    "Builds a whole plan with many AI helpers at once; very heavy on usage limits."
+   ],
+   [
+    "matt",
+    "triage",
+    "Made for sorting outside contributors' reports, not tasks you created yourself."
+   ],
+   [
+    "pstack",
+    "arena",
+    "Its default mix of AI models breaks in Claude Code, which only runs Claude."
+   ],
+   [
+    "pstack",
+    "figure-it-out",
+    "Very heavy setup with many parts; too much for most single changes."
+   ]
+  ]
+ },
+ "writing_docs": {
+  "work": "writing_docs",
+  "intro": "For writing clear READMEs, guides, reports, code explanations, and AI instruction files that readers actually follow.",
+  "nodes": [
+   {
+    "id": "start",
+    "type": "start",
+    "col": 0,
+    "label": "I need to write clear docs"
+   },
+   {
+    "id": "q_source",
+    "type": "ask",
+    "col": 0,
+    "label": "Are you explaining existing code or papers?"
+   },
+   {
+    "id": "gather",
+    "type": "step",
+    "col": 1,
+    "label": "Map the code and history",
+    "cand": [
+     [
+      "pstack",
+      "how"
+     ],
+     [
+      "graphify",
+      "build"
+     ],
+     [
+      "pstack",
+      "why"
+     ],
+     [
+      "matt",
+      "research"
+     ]
+    ],
+    "tip": "Inspect the real code and git history first so your guide does not guess how things work.",
+    "example": "{cmd} then ask how our climate data script cleans missing values"
+   },
+   {
+    "id": "clarify",
+    "type": "step",
+    "col": 2,
+    "label": "Agree on reader and terms",
+    "cand": [
+     [
+      "matt",
+      "grill-me"
+     ],
+     [
+      "pstack",
+      "sharpen"
+     ],
+     [
+      "pstack",
+      "reframe"
+     ]
+    ],
+    "tip": "Settle who will read this and what key terms mean before drafting a single section.",
+    "example": "{cmd} plan a setup guide for students running our survey analysis scripts"
+   },
+   {
+    "id": "q_doc",
+    "type": "ask",
+    "col": 2,
+    "label": "What kind of document are you writing?"
+   },
+   {
+    "id": "ai_doc",
+    "type": "step",
+    "col": 3,
+    "label": "Write or trim AI instructions",
+    "cand": [
+     [
+      "matt",
+      "writing-for-agents"
+     ],
+     [
+      "pstack",
+      "no-prose"
+     ],
+     [
+      "pstack",
+      "principle-subtract-before-you-add"
+     ]
+    ],
+    "tip": "Short, concrete rules in `CLAUDE.md` work far better than long essays that Claude ignores.",
+    "example": "{cmd} write a short `CLAUDE.md` covering our Python setup and test commands"
+   },
+   {
+    "id": "draft",
+    "type": "step",
+    "col": 3,
+    "label": "Draft the guide or report",
+    "cand": [
+     [
+      "pstack",
+      "technical-writing"
+     ],
+     [
+      "matt",
+      "grill-with-docs"
+     ],
+     [
+      "matt",
+      "domain-modeling"
+     ]
+    ],
+    "tip": "Use clear headings, consistent terms, and working examples so readers find answers quickly.",
+    "example": "{cmd} draft a clear `README.md` explaining our survey terms and run steps"
+   },
+   {
+    "id": "diagram",
+    "type": "step",
+    "col": 3,
+    "label": "Explain code with a diagram",
+    "cand": [
+     [
+      "showme",
+      "show-me"
+     ],
+     [
+      "graphify",
+      "exports"
+     ],
+     [
+      "pstack",
+      "teach"
+     ],
+     [
+      "matt",
+      "wait-what"
+     ]
+    ],
+    "tip": "A clean flow diagram or step-by-step walkthrough beats walls of text when explaining code.",
+    "example": "{cmd} explain how our cleaning pipeline flows from raw CSV to plots"
+   },
+   {
+    "id": "polish",
+    "type": "step",
+    "col": 4,
+    "label": "Cut AI buzzwords and clutter",
+    "cand": [
+     [
+      "pstack",
+      "unslop"
+     ],
+     [
+      "matt",
+      "wait-what"
+     ],
+     [
+      "pstack",
+      "principle-subtract-before-you-add"
+     ]
+    ],
+    "tip": "Strips stiff AI phrasing and padding, though watch that technical math terms stay intact.",
+    "example": "{cmd} rewrite our methods guide in shorter, plain sentences without buzzwords"
+   },
+   {
+    "id": "verify",
+    "type": "step",
+    "col": 4,
+    "label": "Check commands and reported numbers",
+    "cand": [
+     [
+      "pstack",
+      "principle-prove-it-works"
+     ],
+     [
+      "pstack",
+      "benchmark-checklist"
+     ],
+     [
+      "matt",
+      "research"
+     ]
+    ],
+    "tip": "Run listed commands and fact-check claims before teammates rely on your guide or report.",
+    "example": "{cmd} verify the setup commands and timing numbers in our `README.md`"
+   },
+   {
+    "id": "q_clear",
+    "type": "ask",
+    "col": 4,
+    "label": "Could a new reader follow this easily?"
+   },
+   {
+    "id": "done",
+    "type": "end",
+    "col": 5,
+    "label": "Clear, verified docs ready to share"
+   }
+  ],
+  "edges": [
+   [
+    "start",
+    "q_source",
+    ""
+   ],
+   [
+    "q_source",
+    "gather",
+    "yes"
+   ],
+   [
+    "q_source",
+    "clarify",
+    "no"
+   ],
+   [
+    "gather",
+    "clarify",
+    ""
+   ],
+   [
+    "clarify",
+    "q_doc",
+    ""
+   ],
+   [
+    "q_doc",
+    "ai_doc",
+    "AI instructions"
+   ],
+   [
+    "q_doc",
+    "draft",
+    "guide or report"
+   ],
+   [
+    "q_doc",
+    "diagram",
+    "visual explainer"
+   ],
+   [
+    "ai_doc",
+    "polish",
+    ""
+   ],
+   [
+    "draft",
+    "polish",
+    ""
+   ],
+   [
+    "diagram",
+    "polish",
+    ""
+   ],
+   [
+    "polish",
+    "verify",
+    ""
+   ],
+   [
+    "verify",
+    "q_clear",
+    ""
+   ],
+   [
+    "q_clear",
+    "gather",
+    "missing facts"
+   ],
+   [
+    "q_clear",
+    "q_doc",
+    "needs rewrite"
+   ],
+   [
+    "q_clear",
+    "done",
+    "yes, ready"
+   ]
+  ],
+  "skip": [
+   [
+    "matt",
+    "to-spec",
+    "Demands a long list of user stories in an issue tracker, bloating simple guides."
+   ],
+   [
+    "pstack",
+    "no-comments",
+    "Strips comments from code and risks deleting equations, units, and citations you need."
+   ],
+   [
+    "pstack",
+    "poteto-mode",
+    "Built for complex coding tasks with heavy checks, not writing plain guides or reports."
+   ],
+   [
+    "matt",
+    "code-review",
+    "Runs two subagents with a code-quality checklist meant for software changes, not prose."
+   ]
+  ]
+ }
+}

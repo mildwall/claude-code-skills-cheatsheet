@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code skills cheatsheet</title>
+<meta name="claude:search" content="A plain-language cheatsheet and review of five Claude Code skill sets: Matt Pocock's skills, poteto's pstack, graphify, Emil Kowalski's web design skills and Dex Horthy's show-me. Includes beginner start-here steps, an interactive flowchart (by kind of work and by stage), command cards, an honest review, a filterable table rating every skill across six kinds of work, local install notes and a plain-English glossary.">
+<script>{let v=new URLSearchParams(location.search).get("view");if(v!="quick"&&v!="full")try{v=localStorage.getItem("skills-view")}catch(e){}document.documentElement.dataset.view=v=="quick"?"quick":"full"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+/* brand constants: the hero band is deep green in both themes */
+--hero:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--hero-ink:#ffffff;--hero-mute:#cfe3dc;--hero-line:#ffffff33;
+/* packages */
+--matt:light-dark(#2f5fd0,#7ea2ff);--pstack:light-dark(#a86a00,#f0b545);--graphify:light-dark(#0b8574,#4fd1bd);--emil:light-dark(#b0357c,#f08cc4);--showme:light-dark(#6a4fc8,#b4a2ff);
+/* surfaces */
+--bg:light-dark(#f7faf8,#0d1715);--raised:light-dark(#ffffff,#15241f);--sunken:light-dark(#eef4f1,#0a1412);--hover:light-dark(#eef4f1,#1c2e28);--nav-bg:light-dark(#f7faf8eb,#0d1715eb);
+/* ink */
+--ink:light-dark(#10201c,#e6efe9);--mute:light-dark(#4d5f59,#9fb3ab);
+/* lines */
+--line:light-dark(#d7e2dd,#263a34);--edge:light-dark(#7b8f88,#5b736b);--line-strong:var(--edge);
+/* accent states */
+--accent:light-dark(#00463c,#7fd8c4);--on-accent:light-dark(#ffffff,#0d1715);--accent-soft:light-dark(#e3f1ec,#173530);
+--coral-ink:light-dark(#b83520,#ff8c78);--focus:var(--coral-ink);--coral-soft:light-dark(#fff3f0,#2a1a17);--on-coral:light-dark(#ffffff,#0d1715);
+--ok-ink:light-dark(#0a6f61,#4fd1bd);--hl:light-dark(#eef7e0,#1d2e1a);--end-bg:light-dark(#e6f5c8,#1d2e1a);--end-line:light-dark(#a9d27a,#7fa650);
+--shadow:light-dark(#10201c1f,#00000099);--sh-1:0 1px 2px var(--shadow);--sh-2:0 8px 24px -10px var(--shadow),0 1px 2px var(--shadow);
+/* score heat scale */
+--h0:light-dark(#eef2f0,#1c2826);--h0-ink:var(--mute);--h1:light-dark(#dcebe5,#1f3a33);--h1-ink:var(--ink);
+--h2:light-dark(#8fd0bf,#2f7d6b);--h2-ink:light-dark(#10201c,#ffffff);--h3:light-dark(#0a6f61,#4fd1bd);--h3-ink:light-dark(#ffffff,#0d1715);
+/* spacing, radius, type, layout, motion */
+--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:72px;
+--r1:6px;--r2:10px;--r3:14px;--pill:999px;
+--font-head:"Inter Tight",Inter,system-ui,sans-serif;--font-body:Inter,system-ui,sans-serif;--font-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+--fs-xs:12px;--fs-sm:13px;--fs-md:14px;--fs-ui:15px;--fs-base:16px;--fs-lg:18px;--fs-h3:clamp(18px,1.6vw,20px);--fs-xl:clamp(28px,3vw,40px);--fs-h2:clamp(26px,3.2vw,34px);--fs-h1:clamp(34px,5.4vw,60px);
+--content:1200px;--gutter:clamp(16px,4vw,32px);--prose:70ch;--nav-h:57px;
+--dur:170ms;--ease:cubic-bezier(.2,.7,.2,1);
+--i-copy:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6'%3E%3Crect x='5.5' y='5.5' width='8' height='8' rx='1.5'/%3E%3Cpath d='M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2'/%3E%3C/svg%3E");
+--i-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3 3 7-7'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--nav-h) + var(--s4))}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-base)/1.6 var(--font-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--font-head);line-height:1.15;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:var(--fs-h1);line-height:1.04;letter-spacing:-.025em;max-width:22ch}
+h2{font-size:var(--fs-h2);margin-bottom:var(--s3)}h3{font-size:var(--fs-h3)}
+p{margin:.5em 0}a{color:inherit}small{font-size:var(--fs-sm)}
+pre,.scroll{overflow-x:auto}
+code{overflow-wrap:anywhere;font:var(--fs-md)/1.45 var(--font-mono)}pre code{font-size:inherit}
+.wrap{max-width:calc(var(--content) + 2*var(--gutter));margin:0 auto;padding:0 var(--gutter)}
+section{padding:var(--s8) 0;border-top:1px solid var(--line)}
+#start{border-top:0}
+section>h3{margin:var(--s7) 0 var(--s4)}h2+h3{margin-top:var(--s5)}
+.lede{font-size:var(--fs-lg);line-height:1.55;color:var(--mute);max-width:var(--prose);margin:0 0 var(--s5)}
+.scroll+.lede{margin-top:var(--s6)}
+.note{font-size:var(--fs-sm);color:var(--mute);max-width:80ch}
+/* hero */
+header{background:var(--hero);color:var(--hero-ink);padding:var(--s8) 0 var(--s7)}
+header .lede{color:var(--hero-mute);font-size:clamp(17px,1.5vw,19px);max-width:62ch;margin:var(--s4) 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:var(--s4) var(--s5);margin-top:var(--s6)}
+.kpi{border-top:1px solid var(--hero-line);padding-top:var(--s3)}
+.kpi b{display:block;font:700 var(--fs-xl)/1 var(--font-head);letter-spacing:-.02em;color:var(--lime);margin-bottom:var(--s2)}
+.kpi span{display:block;font-size:var(--fs-md);line-height:1.4;color:var(--hero-mute)}
+/* nav */
+.navbar{position:sticky;top:0;z-index:5;background:var(--nav-bg);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.navin{display:flex;align-items:center;gap:var(--s3);max-width:calc(var(--content) + 2*var(--gutter));margin:0 auto;padding:0 var(--gutter)}
+nav.scroll{flex:1;display:flex;gap:var(--s1);padding:var(--s2) 0;white-space:nowrap;scrollbar-width:none}
+nav.scroll::-webkit-scrollbar{display:none}
+nav.scroll a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 var(--s3);border-radius:var(--pill);font-size:var(--fs-md);font-weight:500;text-decoration:none;color:var(--mute);transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease)}
+nav.scroll a:hover{color:var(--ink);background:var(--hover)}
+nav.scroll a[aria-current]{background:var(--accent);color:var(--on-accent)}
+.viewsw{flex:none;display:flex;padding:2px;border:1px solid var(--line);border-radius:var(--pill);background:var(--raised)}
+/* controls */
+button,select,input{font:inherit;font-size:var(--fs-base);color:var(--ink);background:var(--raised);border:1px solid var(--line);border-radius:var(--r2);min-height:44px;padding:0 var(--s3)}
+button,select{cursor:pointer;transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease),color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),transform var(--dur) var(--ease)}
+button{font-size:var(--fs-md);font-weight:500;min-height:40px}
+button:hover,select:hover{border-color:var(--line-strong);background:var(--hover)}
+button:active{transform:scale(.97)}
+button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.seg button,.goals button,.ctxbar button,.fdet .jump,.fdet .opt button{border-radius:var(--pill);padding:0 var(--s4)}
+.viewsw button{border-color:transparent;border-radius:var(--pill);background-color:transparent;padding:0 var(--s3);white-space:nowrap}
+.viewsw button:hover{background-color:var(--hover)}
+.viewsw button[aria-pressed=true]{background-color:var(--accent);color:var(--on-accent)}
+/* set chips */
+.chip{display:inline-flex;align-items:center;gap:var(--s1);font-size:var(--fs-md);line-height:1.25;padding:var(--s1) var(--s2);border-radius:var(--r1);background:var(--sunken);border-left:4px solid var(--c,var(--line));margin:3px 0}
+.chip code{font-size:var(--fs-sm)}
+.chip.avoid{border-left-color:var(--coral);text-decoration:line-through;text-decoration-color:var(--coral)}
+[data-s=matt]{--c:var(--matt)}[data-s=pstack]{--c:var(--pstack)}[data-s=graphify]{--c:var(--graphify)}[data-s=emil]{--c:var(--emil)}[data-s=showme]{--c:var(--showme)}
+/* start here */
+.stepgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:var(--s4);counter-reset:step}
+.stepgrid li{counter-increment:step;background:var(--raised);border:1px solid var(--line);border-radius:var(--r3);padding:var(--s5);box-shadow:var(--sh-1);font-size:var(--fs-ui)}
+.stepgrid li::before{content:counter(step);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:700 var(--fs-lg)/1 var(--font-head);margin-bottom:var(--s3)}
+.stepgrid li:nth-child(n+5)::before{background:var(--coral-soft);color:var(--coral-ink)}
+.stepgrid li>b:first-child{display:block;font:600 var(--fs-lg)/1.3 var(--font-head);margin-bottom:var(--s2)}
+/* flow explorer */
+.fctl{display:grid;gap:var(--s4);margin:var(--s5) 0 var(--s4)}
+.flab{display:block;font-size:var(--fs-xs);font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin-bottom:var(--s2)}
+.seg{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.pk{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+.pk label{position:relative;display:inline-flex;align-items:center;gap:var(--s2);min-height:40px;padding:0 var(--s4) 0 var(--s3);border:1px solid var(--line);border-radius:var(--pill);background:var(--raised);color:var(--mute);font-size:var(--fs-md);font-weight:500;cursor:pointer;transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease),color var(--dur) var(--ease)}
+.pk label:hover{background:var(--hover)}
+.pk input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.pk label i{position:relative;width:16px;height:16px;border-radius:5px;border:2px solid var(--c);transition:background-color var(--dur) var(--ease)}
+.pk label:has(input:checked){border-color:var(--c);color:var(--ink)}
+.pk label:has(input:checked) i{background:var(--c)}
+.pk label:has(input:checked) i::after{content:"";position:absolute;left:3px;top:0;width:4px;height:8px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pk label:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+.fwrap{overflow-x:auto;width:min(100vw - 32px,1720px);margin-left:calc(50% - min(50vw - 16px,860px));padding:0 var(--s1)}
+.fstage{position:relative;padding:var(--s2) 2px 70px;min-width:min-content}
+#fsvg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.fgrid{position:relative;z-index:1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(158px,1fr);gap:clamp(48px,5.5vw,88px)}
+.fcol h4{margin:0 0 var(--s3);font-size:var(--fs-xs);font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.fcol .stack{display:flex;flex-direction:column;gap:36px}
+.fn{position:relative;border:1px solid var(--line);border-radius:var(--r3);padding:var(--s2) var(--s3) 10px;background:var(--raised);box-shadow:var(--sh-1);cursor:pointer;transition:box-shadow var(--dur) var(--ease),border-color var(--dur) var(--ease),background-color var(--dur) var(--ease)}
+.fn:hover{box-shadow:var(--sh-2);border-color:var(--line-strong)}
+.fn.step{border-left:5px solid var(--c,var(--line))}
+.fn .fc{display:block;font-size:var(--fs-xs);font-weight:600;line-height:1.3;color:var(--mute)}
+.fn .fl{display:block;font-weight:600;font-size:var(--fs-ui);line-height:1.3;margin:2px 0 6px}
+.fn code{font-size:var(--fs-sm);overflow-wrap:normal;word-break:normal;hyphens:none}
+.fn .sc{float:right;width:24px;height:22px;line-height:22px;font-size:var(--fs-xs);margin:0 0 var(--s1) var(--s2)}
+.fn .more{display:block;font-size:var(--fs-xs);color:var(--mute);margin-top:var(--s1)}
+.fn.ask{border:2px dashed var(--coral);background:var(--coral-soft);box-shadow:none}
+.fn.ask .fl{margin:0}
+.fn.ask .fl::before{content:"?";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--coral-ink);color:var(--on-coral);font-size:var(--fs-xs);margin-right:6px;vertical-align:1px}
+.fn.start{background:var(--hero);color:var(--hero-ink);border-color:var(--hero)}
+.fn.end{background:var(--end-bg);border-color:var(--end-line)}
+.fn.start .fl,.fn.end .fl{margin:0}
+.fn.none{opacity:.65;border-left-color:var(--line);border-style:dashed;box-shadow:none}
+.fn[aria-pressed=true]{box-shadow:0 0 0 3px var(--accent),var(--sh-2)}
+.fn.step[aria-pressed=true]{background:var(--accent-soft)}
+.fn .nx{display:none}
+.fe{fill:none;stroke:var(--edge);stroke-width:1.6;transition:opacity var(--dur) var(--ease),stroke-width var(--dur) var(--ease)}
+.fe.back{stroke:var(--coral);stroke-dasharray:6 4}
+.fstage.hov .fe{opacity:.12}.fstage.hov .fe.on{opacity:1;stroke-width:2.6}
+.elab{position:absolute;z-index:2;transform:translate(-50%,-50%);font-size:var(--fs-xs);line-height:1.25;font-weight:600;color:var(--ink);background:var(--raised);border:1px solid var(--line);border-radius:var(--r2);padding:2px 7px;max-width:84px;text-align:center;pointer-events:none;box-shadow:var(--sh-1);transition:opacity var(--dur) var(--ease)}
+.elab.back{border-color:var(--coral);color:var(--coral-ink)}
+.fstage.hov .elab{opacity:.15}.fstage.hov .elab.on{opacity:1}
+.fdet{border:1px solid var(--accent);border-left:6px solid var(--c,var(--accent));border-radius:var(--r3);padding:var(--s4) var(--s5) var(--s5);margin-top:var(--s2);background:var(--raised);box-shadow:var(--sh-2);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:var(--s2) var(--s6)}
+.fdet:empty{display:none}
+.fdet>div{animation:rise var(--dur) var(--ease) both}
+.fdet h3{margin:var(--s1) 0 var(--s2)}.fdet h4{margin:var(--s4) 0 var(--s2);font-size:var(--fs-sm);font-weight:600;color:var(--mute)}
+.fdet .ex{background:var(--sunken);border-radius:var(--r2);padding:var(--s2) var(--s3)}
+.fdet .opt{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;padding:var(--s2) 0;border-bottom:1px solid var(--line);font-size:var(--fs-md)}
+.fdet .opt button{font-size:var(--fs-sm)}
+.fdet .opt .on{font-size:var(--fs-xs);font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.fdet .jump{margin:var(--s1) var(--s2) var(--s1) 0;padding-block:var(--s2);line-height:1.3;text-align:left}
+.fskip{margin-top:var(--s4);font-size:var(--fs-md)}
+.fskip .chip{margin-right:var(--s2)}
+.loops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--s3)}
+.loop{border:2px dashed var(--coral);border-radius:var(--r3);padding:var(--s3) var(--s4);font-size:var(--fs-ui);background:var(--raised)}
+.loop b{color:var(--coral-ink)}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+@media screen and (max-width:760px){
+ .fgrid{grid-auto-flow:row;grid-auto-columns:auto;gap:var(--s5)}
+ #fsvg,.elab{display:none}
+ .fcol .stack{gap:10px}
+ .fn .nx{display:block;font-size:var(--fs-xs);color:var(--mute);margin-top:6px;line-height:1.45}
+ .fn.start .nx{color:var(--hero-mute)}
+}
+/* goal picker */
+.goals{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s4) 0}
+.goals button{min-height:44px;font-size:var(--fs-ui)}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:var(--s4)}
+.pick{background:var(--raised);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:var(--r3);padding:var(--s4) var(--s5);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sh-1);animation:rise var(--dur) var(--ease) both}
+.pick .cmdrow{display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap}
+.pick .cmdrow code{font-size:var(--fs-ui);font-weight:600}
+.pick .ex{background:var(--sunken);border-radius:var(--r2);padding:var(--s2) var(--s3);font-size:var(--fs-md)}
+.pick .ex span{display:block;font-size:var(--fs-xs);color:var(--mute);margin-bottom:var(--s1)}
+.pick .care{font-size:var(--fs-sm);color:var(--mute);border-left:3px solid var(--coral);padding-left:var(--s2);margin-top:auto}
+.pick .where{font-size:var(--fs-xs);font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.goaltab th{width:16em;white-space:normal;font-size:var(--fs-ui);color:var(--ink)}
+.goaltab td{line-height:2.2}
+@media screen and (max-width:700px){.goaltab tr,.goaltab th,.goaltab td{display:block;width:auto}.goaltab th{border:0;padding-bottom:0}}
+/* cheatsheet cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:var(--s4)}
+.card{background:var(--raised);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:var(--r3);padding:var(--s5);box-shadow:var(--sh-1)}
+.card h3{display:flex;justify-content:space-between;gap:var(--s2);align-items:baseline;flex-wrap:wrap}
+.card h3 small{font:500 var(--fs-sm) var(--font-body);color:var(--mute)}
+.card .tag{font-size:var(--fs-md);color:var(--mute);margin:var(--s2) 0 var(--s3)}
+.card dl{margin:var(--s4) 0 0;font-size:var(--fs-md)}
+.card dt{font-weight:600;margin-top:var(--s3)}.card dd{margin:var(--s1) 0 0}
+.card .warn{margin:var(--s4) 0 0;font-size:var(--fs-md);border-left:3px solid var(--coral);padding-left:var(--s3)}
+.copy{display:flex;gap:var(--s2);align-items:flex-start;margin-top:var(--s2)}
+.copy pre{flex:1;background:var(--sunken);border-radius:var(--r2);padding:0 var(--s3);margin:0;font-size:var(--fs-sm)}
+.copy pre code{display:block;padding:var(--s4) 0}
+.copy button{flex:none;font-size:var(--fs-sm)}
+/* click any command to copy */
+/* the transparent top and bottom borders grow the hit area to about 30px without pushing lines apart */
+code.cp{cursor:copy;padding:2px 6px;border:solid transparent;border-width:4px 0;border-radius:10px;background:var(--sunken) padding-box;box-shadow:inset 0 0 0 1px var(--line);-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+code.cp::after{content:"";display:inline-block;width:.9em;height:.9em;margin-left:.4em;vertical-align:-.1em;background:currentColor;opacity:.45;-webkit-mask:var(--i-copy) center/contain no-repeat;mask:var(--i-copy) center/contain no-repeat;transition:opacity var(--dur) var(--ease)}
+code.cp:hover,code.cp.copied{background-color:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+code.cp:active{box-shadow:inset 0 0 0 2px var(--accent)}
+code.cp:hover::after{opacity:.9}
+code.cp.copied::after{-webkit-mask-image:var(--i-check);mask-image:var(--i-check);opacity:1}
+code.cp[data-full]{display:block;width:fit-content}
+.ex code.cp{background-color:var(--raised)}
+pre code.cp,pre code.cp:hover,pre code.cp.copied,pre code.cp:active{border:0;border-radius:0;background:none;box-shadow:none}
+.copy pre:has(code.cp){cursor:copy;transition:background-color var(--dur) var(--ease)}
+.copy pre:has(code.cp:hover){background:var(--accent-soft)}
+pre code.cp::after{content:none}
+#toast{position:fixed;left:50%;bottom:var(--s5);transform:translate(-50%,8px);background:var(--ink);color:var(--bg);padding:var(--s3) var(--s4);border-radius:var(--r2);font-size:var(--fs-md);box-shadow:var(--sh-2);opacity:0;pointer-events:none;transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease);z-index:20;max-width:min(90vw,560px)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+/* verdict / install notes / glossary */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--s4)}
+.box{background:var(--raised);border:1px solid var(--line);border-radius:var(--r3);padding:var(--s5);box-shadow:var(--sh-1)}
+.two+.box{margin-top:var(--s4)}
+.box h3{margin-bottom:var(--s2)}
+.box ul{margin:var(--s2) 0 0;padding-left:20px}.box li{margin:var(--s2) 0}
+.box table{margin-top:var(--s2)}
+#clash td:last-child{font-weight:600}
+.bad{border-left:5px solid var(--coral)}
+.gloss{margin:0;gap:var(--s4) var(--s6)}
+.gloss dt{font-weight:600;margin-bottom:2px}
+.gloss dd{margin:0;color:var(--mute);font-size:var(--fs-ui)}
+/* tables */
+.controls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:var(--s3);margin:var(--s4) 0}
+.controls label{display:flex;flex-direction:column;gap:var(--s1);font-size:var(--fs-sm);font-weight:500;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:var(--fs-md)}
+th,td{text-align:left;padding:10px var(--s2);border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:var(--fs-sm);color:var(--mute);white-space:nowrap}
+th.c,td.c{text-align:center;width:56px}
+tr.row{cursor:pointer}
+tr.row td{transition:background-color var(--dur) var(--ease)}
+tr.row:hover td{background:var(--hover)}
+tr.row[aria-expanded=true] td{background:var(--accent-soft);border-bottom-color:transparent}
+tr.row:focus-visible,.catgrid tr.cr:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.nm{font-weight:600;border-left:4px solid var(--c);padding-left:var(--s2);display:block}
+.nm small{font-weight:400;color:var(--mute)}
+.v{display:inline-block;font-size:var(--fs-xs);font-weight:600;line-height:1.5;padding:1px var(--s2);border-radius:var(--pill);white-space:nowrap;border:1px solid currentColor}
+.v.KEEP-CORE{color:var(--ok-ink)}.v.SKIP{color:var(--coral-ink)}.v.SITUATIONAL{color:var(--mute)}
+tr.det td{background:var(--sunken);font-size:var(--fs-md);padding:var(--s4) var(--s3)}
+.det .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--s3) var(--s5)}
+.det h4{margin:var(--s2) 0 var(--s1);font-size:var(--fs-sm);color:var(--mute);font-weight:600}
+.det ul{margin:0;padding-left:18px}
+.fitlist{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s1) var(--s3);align-items:start}
+.count{font-size:var(--fs-md);color:var(--mute)}
+.catpill{display:inline-block;font-size:var(--fs-xs);font-weight:600;padding:1px var(--s2);border-radius:var(--pill);border:1px solid var(--line);color:var(--mute);margin-top:3px}
+.catgrid{width:100%;border-collapse:separate;border-spacing:0 var(--s1);margin:var(--s3) 0 var(--s2)}
+.catgrid th{font-size:var(--fs-xs);color:var(--mute);font-weight:600;text-align:center;padding:var(--s1)}
+.catgrid td{padding:var(--s2) var(--s1);text-align:center;vertical-align:middle;border:0;transition:background-color var(--dur) var(--ease)}
+.catgrid th:first-child,.catgrid td:first-child{text-align:left}
+.catgrid td:first-child{padding-left:var(--s3);border-radius:var(--r2) 0 0 var(--r2)}
+.catgrid td:last-child{border-radius:0 var(--r2) var(--r2) 0}
+.catgrid tr.cr{cursor:pointer}.catgrid tr.cr:hover td{background:var(--hover)}
+.catgrid tr.cr[aria-pressed=true] td{background:var(--hl)}
+.catgrid .cn{font-weight:600;font-size:var(--fs-md)}.catgrid .cd{font-size:var(--fs-xs);color:var(--mute)}
+.catgrid .str{display:block;font-size:var(--fs-xs);color:var(--mute);margin-top:2px}
+.catgrid .sc{width:40px}
+tr.grp td{background:var(--hero);color:var(--hero-ink);font-weight:600;padding:var(--s2) var(--s3);border-bottom:0}
+tr.grp td small{font-weight:400;color:var(--hero-mute);margin-left:var(--s2)}
+.sc{display:inline-block;width:30px;height:26px;line-height:26px;border-radius:var(--r1);font-weight:700;font-size:var(--fs-sm);text-align:center;font-variant-numeric:tabular-nums}
+.sc.h0{background:var(--h0);color:var(--h0-ink)}.sc.h1{background:var(--h1);color:var(--h1-ink)}
+.sc.h2{background:var(--h2);color:var(--h2-ink)}.sc.h3{background:var(--h3);color:var(--h3-ink)}
+th.hl,td.hl{background:var(--hl)}
+.scale{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font-size:var(--fs-sm);color:var(--mute);align-items:center;margin:var(--s2) 0 var(--s3)}
+.ctxbar{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s1) 0 var(--s2)}
+.sum{display:none;font-weight:400;font-size:var(--fs-sm);color:var(--ink);margin-top:3px}
+@media(min-width:900px){
+ #table .scroll:has(#skills){overflow:visible}
+ #skills thead th{position:sticky;top:var(--nav-h);z-index:2;background:var(--bg);box-shadow:inset 0 -1px 0 var(--line)}
+}
+@media screen and (max-width:700px){
+ header{padding:var(--s7) 0 var(--s6)}
+ section{padding:var(--s7) 0}
+ .lede{font-size:var(--fs-base)}
+ .catgrid .cd,.catgrid .str{display:none}.catgrid th{padding:var(--s1) 1px}.catgrid td{padding:3px 1px}.catgrid td:first-child{padding-left:var(--s2)}.catgrid .cn{font-size:var(--fs-sm)}.catgrid .sc{width:30px;font-size:var(--fs-xs)}
+ #skills tr.grp{display:block}#skills tr.grp td{display:block}
+ #skills thead{display:none}
+ #skills tr.row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s1);padding:var(--s3) 0;border-bottom:1px solid var(--line)}
+ #skills tr.row td{border:0;padding:2px 0}
+ #skills tr.row td:nth-child(1),#skills tr.row td:nth-child(2){grid-column:1/-1}
+ #skills tr.row td.c{width:auto;text-align:center}
+ #skills tr.row td.c::before{content:attr(data-l);display:block;font-size:var(--fs-xs);color:var(--mute)}
+ #skills tr.row td.hide-s{display:none}
+ #skills .sum{display:block}
+ #skills tr.det{display:block}#skills tr.det td{display:block}
+ .hide-s{display:none}th.c,td.c{width:36px}
+}
+footer{padding:var(--s6) 0 var(--s7);font-size:var(--fs-md);color:var(--mute);border-top:1px solid var(--line)}
+/* Quick view: <html data-view> is the one switch, .full-only the one marker; print always uses Quick view */
+html[data-view=quick] .full-only{display:none}
+@media screen{html:not([data-view=quick]) .quick-only,.print-only{display:none}}
+html[data-view=quick] header{padding:var(--s6) 0 var(--s5)}
+html[data-view=quick] h1{font-size:var(--fs-xl);max-width:none}
+html[data-view=quick] .kpis{margin-top:var(--s4)}
+html[data-view=quick] .sum{display:block}
+html[data-view=quick] tr.row{cursor:auto}
+@media screen and (min-width:761px){html[data-view=quick] .fgrid{grid-auto-columns:minmax(130px,1fr);gap:clamp(36px,4vw,88px)}}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+ :root{color-scheme:light;print-color-adjust:exact;-webkit-print-color-adjust:exact;--shadow:transparent;--gutter:12px;
+  --s5:12px;--s6:14px;--s7:16px;--s8:20px;
+  --fs-xs:7.5pt;--fs-sm:8pt;--fs-md:9pt;--fs-ui:9pt;--fs-base:9.5pt;--fs-lg:10.5pt;--fs-h3:11pt;--fs-xl:16pt;--fs-h2:14pt;--fs-h1:16pt}
+ .full-only,.navbar,#toast,.fctl,.controls,.ctxbar,.copy button{display:none!important}
+ body{background:none}
+ h1{max-width:none}
+ .scroll,pre{overflow:visible}
+ pre{white-space:pre-wrap}
+ h2,h3,h4{break-after:avoid}
+ .card,.fstage,.fcol,tr,.box,.fdet{break-inside:avoid}
+ .sum{display:block}
+ .fwrap{width:auto;margin-left:0;padding:0;overflow:visible}
+ .fgrid{grid-auto-columns:minmax(0,1fr);gap:36px}
+ .fcol .stack{gap:18px}
+ .fn code{overflow-wrap:anywhere}
+ .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+ th,td{padding:3px 4px}
+ #skills thead th{position:static}
+ .sc{height:14px;line-height:14px;width:22px;font-size:7.5pt}
+ .kpis{display:none}
+ #skills .sum,#skills .catpill,#skills .nm br{display:none}
+ #skills .nm small{margin-left:6px}
+ #skills tr.row td{padding:1px 4px;vertical-align:middle}
+ #skills tr.grp td{padding:3px 6px}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{transition-duration:0s!important;animation:none!important}button:active,code.cp:active{transform:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<h1>Of 111 new skills, about a dozen are worth using for research</h1>
+<p class="lede full-only">Five skill sets are installed in Claude Code. Most were built for web teams using TypeScript and issue trackers. For research code, demos and hackathons, follow the flowchart for your kind of work. Leave the rest until you hit the exact situation in their row.</p>
+<div class="kpis">
+<div class="kpi"><b>27 + 11</b><span>Matt Pocock: 27 installed, 11 only in the repository</span></div>
+<div class="kpi"><b>60</b><span>pstack (by poteto): 36 skills and 24 short principles</span></div>
+<div class="kpi"><b>1</b><span>graphify: one skill with ten built-in tasks</span></div>
+<div class="kpi"><b>22</b><span>Emil Kowalski: web screens and animation</span></div>
+<div class="kpi"><b>1</b><span>show-me (by Dex Horthy): diagrams and visual answers</span></div>
+</div>
+</div>
+</header>
+<div class="navbar"><div class="navin"><nav class="scroll" aria-label="Sections">
+<a href="#start" class="full-only">Start here</a><a href="#flow">Flowchart</a><a href="#cheat">Cheatsheet</a><a href="#verdict" class="full-only">Review</a><a href="#table">All skills</a><a href="#fixes" class="full-only">Install notes</a><a href="#glossary" class="full-only">Glossary</a>
+</nav><div class="viewsw" id="viewSw" role="group" aria-label="Page view"><button type="button" data-view="full">Full</button><button type="button" data-view="quick">Quick view</button></div></div></div>
+
+<main class="wrap">
+
+<section id="start" class="full-only">
+<h2>Start here</h2>
+<p class="lede">New to Claude Code skills? Follow these six steps to get value from the installed sets without getting tangled in team tools.</p>
+<ol class="stepgrid">
+<li><b>Type a slash command in Claude Code:</b> Type <code>/</code> and part of a skill's name, then pick it from the menu. Most commands start with their plugin name, like <code>/mattpocock-skills:grill-me</code>. Only run a command in PowerShell if a grey note tells you to.</li>
+<li><b>Try <code>/mattpocock-skills:grill-me</code> first:</b> Run it before you write code or draft a document. It asks you questions to sharpen a research question, study plan, paper outline or demo idea. It needs no setup.</li>
+<li><b>Use <code>/show-me:show-me</code> for a visual:</b> Type it with a question when you want a diagram instead of a long reply. It picks the smallest picture that fits, and only runs when you type its command.</li>
+<li><b>Use <code>/mattpocock-skills:diagnosing-bugs</code> on research code:</b> Run it when a script breaks or gives a wrong number. It makes Claude reproduce the problem first instead of guessing fixes. Claude can also start it on its own.</li>
+<li><b>Skip heavy team workflows at first:</b> Leave <code>/mattpocock-skills:setup-matt-pocock-skills</code>, <code>/mattpocock-skills:to-spec</code>, <code>/mattpocock-skills:to-tickets</code>, <code>/mattpocock-skills:implement-spec</code> and <code>/pstack:poteto-mode</code> for larger projects. On short tasks they add extra steps and can use up your usage limits quickly.</li>
+<li><b>Watch out for unsafe or irrelevant tools:</b> Keep <code>/mattpocock-skills:implement</code> and <code>/pstack:poteto-mode</code> on a separate git branch and local work only, since they can save commits or act without asking. Avoid running <code>graphify</code> on PDF or image folders, and skip Emil Kowalski's skills unless you are building a web app.</li>
+</ol>
+</section>
+
+<section id="flow">
+<h2>Flowchart · Your route through the skills</h2>
+<p class="lede full-only">Pick the kind of work and the packages you want to use. Follow the arrows from left to right: question boxes split the route, and dashed red arrows loop back. Click any box for what it does, an example to copy, its score and other options.</p>
+<div class="fctl">
+<div><span class="flab">1 · Kind of work</span><div class="seg" id="fWork" role="group" aria-label="Kind of work"></div></div>
+<div><span class="flab">2 · Packages</span><div class="seg" id="fPre" role="group" aria-label="Package presets"></div><div class="pk" id="fPk"></div></div>
+</div>
+<p class="note" id="fIntro"></p>
+<p class="note print-only" id="fCap"></p>
+<div class="fwrap"><div class="fstage" id="fstage"><svg id="fsvg" aria-hidden="true"></svg><div class="fgrid" id="fgrid"><p>Loading the flowchart…</p></div></div></div>
+<div class="fdet" id="fdet" aria-live="polite"></div>
+<div class="fskip" id="fskip"></div>
+<h3 class="full-only">Shortcuts from any step</h3>
+<div class="loops full-only">
+<div class="loop"><b>Bug or wrong number at any stage</b> → run <code>/mattpocock-skills:diagnosing-bugs</code> (reproduce the problem first) → after two failed fixes, run <code>/pstack:principle-attack-the-premise</code> to question your assumptions → go back to Build.</div>
+<div class="loop"><b>Lost in the conversation</b> → run <code>/show-me:show-me</code> for a diagram, or <code>/mattpocock-skills:wait-what</code> for a plain explanation.</div>
+<div class="loop"><b>Chat getting long</b> → run <code>/compact</code> between stages to free up Claude's working memory; use <code>/mattpocock-skills:handoff</code> only when moving to another folder, tool or person.</div>
+</div>
+</section>
+
+<section id="cheat">
+<h2>Cheatsheet</h2>
+<p class="lede full-only">Pick what you want to do and see exactly what to type. Click any command on this page to copy it, then paste it into Claude Code. Below the picker: how to run each skill set, what to learn first, and what to watch out for. Plugin skills start with their plugin name. Type <code>/</code> and part of the name in Claude Code, and the menu finishes it for you.</p>
+<h3>I want to…</h3>
+<div class="goals full-only" id="goals" role="group" aria-label="Pick what you want to do"></div>
+<div class="picks full-only" id="picks" aria-live="polite"></div>
+<table class="goaltab quick-only"><tbody id="goaltab"></tbody></table>
+<h3>The five skill sets at a glance</h3>
+<div class="cards" id="cards"></div>
+</section>
+
+<section id="verdict" class="full-only">
+<h2>Critical review of the five skill sets</h2>
+<div class="two">
+<div class="box"><h3>What works well</h3><ul id="good"></ul></div>
+<div class="box bad"><h3>What to watch out for</h3><ul id="watch"></ul></div>
+</div>
+<div class="box"><h3>Where two skill sets do the same job</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Task</th><th>Matt Pocock</th><th>pstack</th><th>Emil / other</th><th>Which to use</th></tr></thead><tbody id="clash"></tbody></table></div>
+</div>
+</section>
+
+<section id="table">
+<h2>Every skill, rated for six kinds of work</h2>
+<h3>Rating by purpose</h3>
+<p class="note full-only">Each number is the average score (0 to 3) of the skills with that purpose; underneath, how many of them are a strong fit (3). Click a row to list only those skills below.</p>
+<div class="scroll"><table class="catgrid" id="catgrid"></table></div>
+<p class="lede full-only">Each skill is scored from 0 to 3 using Gemini 4 Neon reviews (one run per skill set in Antigravity), spot-checked against the actual skill files. Click any row to read the reasons, strengths and weaknesses.</p>
+<div class="controls">
+<label>Skill set<select id="fSet"><option value="">All sets</option><option value="matt">Matt Pocock</option><option value="pstack">pstack</option><option value="graphify">graphify</option><option value="emil">Emil Kowalski</option><option value="showme">show-me</option></select></label>
+<label>Purpose<select id="fC"><option value="">All purposes</option></select></label>
+<label>Group by purpose<select id="fG"><option value="1">Yes</option><option value="0">No</option></select></label>
+<label>Verdict<select id="fV"><option value="">Any</option><option value="KEEP-CORE">KEEP-CORE (core)</option><option value="SITUATIONAL">SITUATIONAL (sometimes)</option><option value="SKIP">SKIP (avoid)</option></select></label>
+<label>Search<input id="fQ" type="search" placeholder="tdd, pdf, diagram…"></label>
+<label>Short principles (pstack)<select id="fP"><option value="1">Show</option><option value="0">Hide</option></select></label>
+</div>
+<div class="ctxbar" id="ctxbar" role="group" aria-label="Show the best skills first for"></div>
+<div class="scale"><span>Score:</span><span><span class="sc h0">0</span> no use or harmful</span><span><span class="sc h1">1</span> marginal</span><span><span class="sc h2">2</span> useful</span><span><span class="sc h3">3</span> strong fit</span></div>
+<p class="count" id="count">Loading the review data…</p>
+<div class="scroll"><table id="skills"><thead><tr><th>Skill</th><th>Verdict</th><th class="c" title="Research project">Res.</th><th class="c" title="Research code">Code</th><th class="c" title="Demo app">Demo</th><th class="c" title="Hackathon">Hack</th><th class="c" title="Production app">Prod</th><th class="c" title="Writing and docs">Docs</th><th class="hide-s full-only">What it does</th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+
+<section id="fixes" class="full-only">
+<h2>Install notes and known issues</h2>
+<div class="two">
+<div class="box"><h3>Versions reviewed, 12 Dec 2026</h3><ul id="inst"></ul></div>
+<div class="box"><h3>Setup tips and known issues</h3><ul id="local"></ul></div>
+</div>
+</section>
+
+<section id="glossary" class="full-only">
+<h2>Words used on this page</h2>
+<p class="lede">Plain definitions for the technical terms used across this guide.</p>
+<div class="box"><dl class="gloss two">
+<div><dt>Claude Code</dt><dd>An AI coding assistant, in a terminal or the Claude desktop app, that reads, writes and runs files on your computer.</dd></div>
+<div><dt>Skill</dt><dd>A saved set of instructions that teaches Claude Code a specific habit or step-by-step workflow.</dd></div>
+<div><dt>Plugin</dt><dd>A bundle of skills and tools you install into Claude Code together from one author or team.</dd></div>
+<div><dt>Command (slash command)</dt><dd>Text starting with <code>/</code> that you type in Claude Code to start a specific skill or action.</dd></div>
+<div><dt>Git</dt><dd>A tool that tracks every saved version of your project files so you can compare changes or undo mistakes.</dd></div>
+<div><dt>Repository</dt><dd>A project folder tracked by git, along with its full history of saved versions.</dd></div>
+<div><dt>Branch</dt><dd>A separate line of work in git where you can make and test changes without altering the main version.</dd></div>
+<div><dt>Commit</dt><dd>A saved snapshot of your changes in git, paired with a short note explaining what changed.</dd></div>
+<div><dt>Pull request</dt><dd>A request to review and merge changes from one git branch into another, often used on GitHub.</dd></div>
+<div><dt>Test</dt><dd>A small script that runs your code and checks whether it produces the right result.</dd></div>
+<div><dt>Issue tracker</dt><dd>A shared to-do list for software tasks and bugs, such as GitHub Issues, Linear, or a local folder of task files.</dd></div>
+<div><dt>Subagent</dt><dd>An extra AI helper that Claude Code launches to work on a separate task in parallel, using extra AI usage.</dd></div>
+<div><dt>Usage limits</dt><dd>The cap on how much AI work your plan allows over a given period before you have to wait or pay more.</dd></div>
+<div><dt>Token</dt><dd>A small chunk of text (roughly three-quarters of a word) that AI models count to measure working memory and usage.</dd></div>
+<div><dt>Python notebook</dt><dd>An interactive document (such as a Jupyter <code>.ipynb</code> file) that mixes Python code, results, charts and notes.</dd></div>
+<div><dt>Web app</dt><dd>An interactive program that runs in a web browser, with screens, buttons and layouts people click on.</dd></div>
+<div><dt>Prototype</dt><dd>A quick, throwaway draft built to test an idea or layout before you spend time on the final version.</dd></div>
+<div><dt>CLAUDE.md</dt><dd>A plain text file where you write standing instructions and rules for Claude Code to follow in your projects.</dd></div>
+<div><dt>Conda</dt><dd>A tool that keeps each project in an isolated folder with its own version of Python and packages, so one project's setup does not break another's.</dd></div>
+<div><dt>Terminal</dt><dd>A text window (such as PowerShell on Windows) where you type commands directly to your computer.</dd></div>
+</dl></div>
+</section>
+</main>
+<footer><div class="wrap">Reviews were run with Gemini 4 Neon (high) through Antigravity, in five parallel runs that each read one skill set's files. Claude checked the strongest claims against the files and corrected two of them (see Review and Install notes). All ratings are judgements based on the skill instructions, not measured test results. Package versions reviewed: mattpocock-skills 1.3.1, pstack 0.15.51, graphify 0.9.129, emil 1.0.0, show-me 1.0.1; reviewed on 12 December 2026. Skills change often, so check the current versions.</div></footer>
+
+<script>
+{
+const SETS={matt:"Matt Pocock",pstack:"pstack (poteto)",graphify:"graphify",emil:"Emil Kowalski",showme:"show-me (Dex Horthy)"};
+const CATS={"plan": {"n": "Plan and decide", "d": "Clarify the goal, question the plan, choose a design before building."}, "understand": {"n": "Understand and explain", "d": "Find your way around code or a topic, and get it explained or drawn."}, "build": {"n": "Build code", "d": "Write or reshape code and features."}, "test": {"n": "Test and debug", "d": "Write tests, chase bugs, and check that numbers are real."}, "review": {"n": "Review and check", "d": "Check finished work for mistakes, risks and broken promises."}, "write": {"n": "Write and tidy text", "d": "Draft, shorten or clean up prose, docs and instruction files."}, "ui": {"n": "Web screens and motion", "d": "Design, animate and stress-test web pages people click on."}, "flow": {"n": "Run the workflow", "d": "Tickets, pull requests, handovers, status updates and the modes that drive other skills."}, "setup": {"n": "Set up and improve", "d": "One-off setup, safety guards, and turning lessons into lasting rules."}};
+const CATOF={"matt/ask-matt": "flow", "matt/setup-matt-pocock-skills": "setup", "matt/grill-with-docs": "plan", "matt/domain-modeling": "plan", "matt/codebase-design": "plan", "matt/diagnosing-bugs": "test", "matt/tdd": "test", "matt/code-review": "review", "matt/prototype": "build", "matt/research": "understand", "matt/to-spec": "plan", "matt/to-tickets": "flow", "matt/implement": "build", "matt/implement-spec": "build", "matt/improve-codebase-architecture": "review", "matt/pr": "flow", "matt/retro": "setup", "matt/triage": "flow", "matt/wayfinder": "plan", "matt/wizard": "setup", "matt/grill-me": "plan", "matt/grilling": "plan", "matt/handoff": "flow", "matt/teach": "understand", "matt/to-questionnaire": "plan", "matt/wait-what": "understand", "matt/writing-for-agents": "write", "matt/git-guardrails-claude-code": "setup", "matt/migrate-to-shoehorn": "build", "matt/scaffold-exercises": "build", "matt/setup-pre-commit": "setup", "matt/chief-of-staff": "flow", "matt/claude-handoff": "flow", "matt/loop-me": "plan", "matt/setup-ts-deep-modules": "setup", "matt/writing-fragments": "write", "matt/writing-beats": "write", "matt/writing-shape": "write", "pstack/architect": "plan", "pstack/arena": "plan", "pstack/automate-me": "setup", "pstack/benchmark-checklist": "test", "pstack/blast-radius": "review", "pstack/bro": "understand", "pstack/correct": "setup", "pstack/create-formal-verification-skill": "review", "pstack/create-verification-skill": "review", "pstack/figure-it-out": "flow", "pstack/how": "understand", "pstack/in-your-own-words": "plan", "pstack/interrogate": "review", "pstack/ketchup": "flow", "pstack/ketchup-video": "flow", "pstack/maintain-formal-verification-skill": "review", "pstack/maintain-verification-skill": "review", "pstack/make-bot-ui": "setup", "pstack/no-comments": "review", "pstack/no-prose": "write", "pstack/poteto-help": "flow", "pstack/poteto-mode": "flow", "pstack/recall": "flow", "pstack/reflect": "setup", "pstack/reframe": "plan", "pstack/setup-pstack": "setup", "pstack/sharpen": "plan", "pstack/show-me-your-work": "flow", "pstack/statechart": "understand", "pstack/swarm": "review", "pstack/tdd": "test", "pstack/teach": "understand", "pstack/technical-writing": "write", "pstack/typescript-best-practices": "build", "pstack/unslop": "write", "pstack/why": "understand", "pstack/principle-attack-the-premise": "test", "pstack/principle-boundary-discipline": "build", "pstack/principle-build-the-lever": "build", "pstack/principle-encode-lessons-in-structure": "setup", "pstack/principle-exhaust-the-design-space": "plan", "pstack/principle-experience-first": "plan", "pstack/principle-explain-the-number": "test", "pstack/principle-fix-root-causes": "test", "pstack/principle-foundational-thinking": "plan", "pstack/principle-guard-the-context-window": "flow", "pstack/principle-laziness-protocol": "build", "pstack/principle-make-operations-idempotent": "build", "pstack/principle-migrate-callers-then-delete-legacy-apis": "build", "pstack/principle-minimize-reader-load": "build", "pstack/principle-model-the-domain": "build", "pstack/principle-never-block-on-the-human": "flow", "pstack/principle-outcome-oriented-execution": "flow", "pstack/principle-prove-it-works": "review", "pstack/principle-redesign-from-first-principles": "plan", "pstack/principle-separate-before-serializing-shared-state": "build", "pstack/principle-sequence-verifiable-units": "flow", "pstack/principle-subtract-before-you-add": "build", "pstack/principle-test-behavior-not-implementation": "test", "pstack/principle-type-system-discipline": "build", "graphify/build": "understand", "graphify/--update / --cluster-only": "understand", "graphify/query": "understand", "graphify/path": "understand", "graphify/explain": "understand", "graphify/add": "understand", "graphify/watch / hooks": "setup", "graphify/exports": "understand", "graphify/transcribe": "understand", "graphify/github-and-merge": "understand", "emil/animate": "ui", "emil/animate-expo": "ui", "emil/animation-performance": "ui", "emil/animation-vocabulary": "ui", "emil/apple-design": "ui", "emil/ask-emil": "ui", "emil/ask-sonner": "ui", "emil/break-ui": "ui", "emil/choreograph": "ui", "emil/emil-design-eng": "ui", "emil/find-animation-opportunities": "ui", "emil/fix-layout-shift": "ui", "emil/gestures": "ui", "emil/improve-animations": "ui", "emil/interrupt-ui": "ui", "emil/learn-taste": "ui", "emil/mobile-native": "ui", "emil/pick-ui-library": "ui", "emil/prototype": "ui", "emil/remove-animations": "ui", "emil/review-animations": "ui", "emil/write-swift": "build", "showme/show-me": "understand"};
+const CTX=["Research project","Research code","Demo app","Hackathon","Production app","Writing and docs"];
+const isQuick=()=>document.documentElement.dataset.view=="quick";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KIND={a:"Claude can also start it on its own",t:"type in a terminal, not in Claude",m:"runs inside /pstack:poteto-mode"};
+const chip=(s,t,avoid,k)=>`<span class="chip${avoid?" avoid":""}" data-s="${s}"><code>${t}</code>${k?`<small class="kind">${KIND[k]}</small>`:""}</span>`;
+/* Flowchart explorer */
+const WORKS=["research_project","research_code","demo_app","hackathon","production_app","writing_docs"];
+const STAGES=["Start","Understand","Plan","Build","Check","Finish"];
+const PKG=["matt","pstack","graphify","showme","emil"];
+const PRESETS={all:["Mix all packages",PKG],matt:["Matt Pocock + add-ons",["matt","graphify","showme","emil"]],pstack:["pstack + add-ons",["pstack","graphify","showme","emil"]]};
+let FLOWS={},fw=1,pk=new Set(PKG),over={},fsel=null;
+try{const st=JSON.parse(localStorage.getItem("skills-flow")||"{}");if(st.w>=0&&st.w<6)fw=st.w;if(Array.isArray(st.p))pk=new Set(st.p.filter(x=>PKG.includes(x)))}catch(e){}
+const saveF=()=>{try{localStorage.setItem("skills-flow",JSON.stringify({w:fw,p:[...pk]}))}catch(e){}};
+const fWork=document.getElementById("fWork"),fPre=document.getElementById("fPre"),fPk=document.getElementById("fPk"),fgrid=document.getElementById("fgrid"),fsvg=document.getElementById("fsvg"),fstage=document.getElementById("fstage"),fdet=document.getElementById("fdet");
+fWork.innerHTML=CTX.map((c,i)=>`<button type="button" data-w="${i}">${c}</button>`).join("");
+fPre.innerHTML=Object.entries(PRESETS).map(([k,v])=>`<button type="button" data-p="${k}">${v[0]}</button>`).join("");
+fPk.innerHTML=PKG.map(k=>`<label data-s="${k}"><input type="checkbox" value="${k}"><i></i>${SETS[k]}</label>`).join("");
+const rowOf=(s,n)=>DATA.find(r=>r.set==s&&r.name==n);
+const FL=()=>FLOWS[WORKS[fw]];
+const pickCand=nd=>{const o=over[fw+"/"+nd.id];if(o&&pk.has(o[0]))return o;return (nd.cand||[]).find(c=>pk.has(c[0])&&rowOf(c[0],c[1]))};
+const byId=id=>FL().nodes.find(n=>n.id==id);
+const nodeHTML=n=>{const F=FL(),nx=F.edges.filter(e=>e[0]==n.id).map(e=>`${e[2]?"<b>"+esc(e[2])+"</b> ":""}→ ${esc(byId(e[1]).label)}`).join("<br>");
+ const nxt=nx?`<span class="nx">${nx}</span>`:"",sel=fsel==n.id;
+ if(n.type!="step")return `<div class="fn ${n.type}" role="button" tabindex="0" data-id="${n.id}" aria-pressed="${sel}"><span class="fl">${esc(n.label)}</span>${nxt}</div>`;
+ const c=pickCand(n);
+ if(!c){const need=[...new Set(n.cand.map(x=>SETS[x[0]]))].join(" or ");return `<div class="fn step none" role="button" tabindex="0" data-id="${n.id}" aria-pressed="${sel}"><span class="fc">No skill in your packages</span><span class="fl">${esc(n.label)}</span><span class="more">Do it by hand, or turn on ${esc(need)}</span>${nxt}</div>`}
+ const r=rowOf(c[0],c[1]),alts=n.cand.filter(x=>pk.has(x[0])&&rowOf(x[0],x[1])).length-1;
+ return `<div class="fn step" role="button" tabindex="0" data-id="${n.id}" data-s="${c[0]}" aria-pressed="${sel}">${sc(r.fit[fw])}<span class="fc">${CATS[r.cat].n}</span><span class="fl">${esc(n.label)}</span><code>${esc(cmdOf(r)).replace(":",":<wbr>")}</code>${alts>0?`<span class="more">+${alts} other option${alts>1?"s":""}</span>`:""}${nxt}</div>`};
+const renderFlow=()=>{
+ fWork.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.w==fw));
+ fPre.querySelectorAll("button").forEach(b=>{const p=PRESETS[b.dataset.p][1];b.setAttribute("aria-pressed",p.length==pk.size&&p.every(x=>pk.has(x)))});
+ fPk.querySelectorAll("input").forEach(i=>i.checked=pk.has(i.value));
+ const F=FL();if(!F){fgrid.innerHTML="<p>This flowchart did not load.</p>";fsvg.innerHTML="";return}
+ if(fsel&&!F.nodes.some(n=>n.id==fsel))fsel=null;
+ document.getElementById("fIntro").textContent=F.intro;
+ document.getElementById("fCap").textContent=`Kind of work: ${CTX[fw]} · Packages: ${PKG.filter(k=>pk.has(k)).map(k=>SETS[k]).join(", ")||"none"}`;
+ const cols=[...new Set(F.nodes.map(n=>n.col))].sort((a,b)=>a-b);
+ fgrid.innerHTML=cols.map(c=>`<div class="fcol"><h4>${c+1} · ${STAGES[c]}</h4><div class="stack">${F.nodes.filter(n=>n.col==c).map(nodeHTML).join("")}</div></div>`).join("");
+ document.getElementById("fskip").innerHTML=F.skip&&F.skip.length?`<b>Tempting, but skip for ${CTX[fw].toLowerCase()}:</b> `+F.skip.map(([s,n,why])=>{const r=rowOf(s,n);return `<span class="chip avoid" data-s="${s}" title="${esc(why)}"><code>${esc(r?cmdOf(r):n)}</code></span><span class="note">${esc(why)}</span> `}).join(" · "):"";
+ renderDet();requestAnimationFrame(drawEdges)};
+const drawEdges=()=>{const F=FL();fstage.querySelectorAll(".elab").forEach(x=>x.remove());
+ if(!F||matchMedia("screen and (max-width:760px)").matches){fsvg.innerHTML="";return}
+ const g=fstage.getBoundingClientRect(),colOf=id=>byId(id).col;
+ const bx=id=>{const r=fgrid.querySelector(`[data-id="${id}"]`).getBoundingClientRect();return {l:r.left-g.left,r:r.right-g.left,t:r.top-g.top,b:r.bottom-g.top,cx:(r.left+r.right)/2-g.left,cy:(r.top+r.bottom)/2-g.top}};
+ let html=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--edge)"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--coral)"/></marker></defs>`;
+ const labs=[];
+ F.edges.forEach(([a,b,l],i)=>{const A=bx(a),B=bx(b),ca=colOf(a),cb=colOf(b);let d,back=false,t=.5;
+  if(cb>ca){const x1=A.r,y1=A.cy,x2=B.l-2,y2=B.cy,dx=Math.max(24,(x2-x1)/2);d=`M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`;t=cb-ca>1?.15:.5}
+  else if(cb==ca&&B.t>=A.b){const sib=F.nodes.filter(n=>n.col==ca),adj=sib.indexOf(byId(b))-sib.indexOf(byId(a))==1;
+   if(adj)d=`M${A.cx},${A.b} L${B.cx},${B.t-2}`;else{const o=34;d=`M${A.r},${A.cy} C${A.r+o},${A.cy} ${B.r+o},${B.cy} ${B.r+2},${B.cy}`}}
+  else if(cb==ca){const o=30;d=`M${A.l},${A.cy} C${A.l-o},${A.cy} ${B.l-o},${B.cy} ${B.l-2},${B.cy}`;back=true}
+  else{const low=Math.max(A.b,B.b)+46;d=`M${A.cx},${A.b} C${A.cx},${low} ${B.cx},${low} ${B.cx},${B.b+2}`;back=true}
+  html+=`<path class="fe${back?" back":""}" data-a="${a}" data-b="${b}" id="fe${i}" d="${d}" marker-end="url(#${back?"ahb":"ah"})"/>`;
+  if(l)labs.push([i,l,back,a,b,t])});
+ fsvg.setAttribute("width",fstage.scrollWidth);fsvg.setAttribute("height",fstage.scrollHeight);fsvg.innerHTML=html;
+ const GAP=parseFloat(getComputedStyle(fgrid).columnGap)||80;
+ labs.forEach(([i,l,back,a,b,t])=>{const p=document.getElementById("fe"+i),L=p.getTotalLength();let pt=p.getPointAtLength(L*t);
+  if(!back&&colOf(b)>colOf(a)){const X=bx(b).l-GAP/2;let lo=0,hi=L;for(let k=0;k<24;k++){const m=(lo+hi)/2;p.getPointAtLength(m).x<X?lo=m:hi=m}pt=p.getPointAtLength(lo)}
+  const el=document.createElement("span");el.className="elab"+(back?" back":"");el.dataset.a=a;el.dataset.b=b;el.textContent=l;el.style.left=pt.x+"px";el.style.top=pt.y+"px";fstage.append(el)})};
+const renderDet=()=>{const F=FL();if(!fsel||!F){fdet.innerHTML="";fdet.removeAttribute("data-s");return}
+ const n=byId(fsel),outs=F.edges.filter(e=>e[0]==n.id),ins=F.edges.filter(e=>e[1]==n.id);
+ const jumps=(list,lead,end)=>list.length?`<h4>${lead}</h4>`+list.map(e=>`<button type="button" class="jump" data-go="${e[end]}">${e[2]?esc(e[2])+": ":""}${esc(byId(e[end]).label)}</button>`).join(""):"";
+ if(n.type!="step"){fdet.removeAttribute("data-s");fdet.innerHTML=`<div><span class="note">${STAGES[n.col]}</span><h3>${esc(n.label)}</h3>${jumps(outs,n.type=="ask"?"Pick your answer":"Next","1")}</div><div>${jumps(ins,"Comes from","0")}</div>`;return}
+ const c=pickCand(n),r=c&&rowOf(c[0],c[1]),cmd=r?cmdOf(r):"";
+ if(c)fdet.dataset.s=c[0];else fdet.removeAttribute("data-s");
+ const opts=n.cand.map(x=>{const rx=rowOf(x[0],x[1]);if(!rx)return "";const on=c&&x[0]==c[0]&&x[1]==c[1],en=pk.has(x[0]);
+  return `<div class="opt" data-s="${x[0]}">${sc(rx.fit[fw])}<code>${esc(cmdOf(rx))}</code><span class="note">${SETS[x[0]]}</span>${on?`<span class="on">in use</span>`:en?`<button type="button" data-use="${x[0]}|${x[1]}">Use this</button>`:`<span class="note">(package off)</span>`}</div>`}).join("");
+ fdet.innerHTML=`<div><span class="note">${STAGES[n.col]}${r?" · "+CATS[r.cat].n:""}</span><h3>${esc(n.label)}</h3>${r?`<p><code class="cp">${esc(cmd)}</code> <span class="note">${SETS[c[0]]} · click to copy</span></p><p>${md(r.plain)}</p>`:`<p>No skill from your chosen packages covers this step. Do it by hand, or turn on another package.</p>`}<p><b>Why this step:</b> ${md(n.tip||"")}</p>${jumps(outs,"Next","1")}</div>`
+ +`<div>${r?`<h4>Example: type or paste this</h4><p class="ex"><code class="cp" data-full="1">${esc((n.example||"{cmd}").replace("{cmd}",cmd).replace(/`/g,""))}</code></p><h4>Fit for ${CTX[fw].toLowerCase()}</h4><p>${sc(r.fit[fw])} ${md(r.why[fw])}</p>${r.con.length?`<h4>Watch out</h4><p>${md(r.con[0])}</p>`:""}`:""}</div>`
+ +`<div><h4>Skills that can do this step</h4>${opts}</div>`};
+const selectNode=id=>{fsel=fsel==id?null:id;fgrid.querySelectorAll(".fn").forEach(x=>x.setAttribute("aria-pressed",x.dataset.id==fsel));renderDet();if(fsel&&matchMedia("screen and (max-width:760px)").matches)fdet.scrollIntoView({block:"nearest"})};
+fgrid.addEventListener("click",e=>{const n=e.target.closest(".fn");if(n)selectNode(n.dataset.id)});
+fgrid.addEventListener("keydown",e=>{const n=e.target.closest(".fn");if(n&&(e.key=="Enter"||e.key==" ")){e.preventDefault();selectNode(n.dataset.id)}});
+const hl=(id,on)=>{fstage.classList.toggle("hov",on);fstage.querySelectorAll(".fe,.elab").forEach(x=>x.classList.toggle("on",on&&(x.dataset.a==id||x.dataset.b==id)))};
+fgrid.addEventListener("mouseover",e=>{const n=e.target.closest(".fn");if(n)hl(n.dataset.id,true)});
+fgrid.addEventListener("mouseout",e=>{const n=e.target.closest(".fn");if(n&&!n.contains(e.relatedTarget))hl("",false)});
+fdet.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){fsel=null;selectNode(g.dataset.go);fgrid.querySelector(`[data-id="${g.dataset.go}"]`)?.scrollIntoView({block:"nearest",inline:"nearest"});return}
+ const u=e.target.closest("[data-use]");if(u){over[fw+"/"+fsel]=u.dataset.use.split("|");renderFlow()}});
+fWork.addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(b){fw=+b.dataset.w;fsel=null;saveF();renderFlow()}});
+fPre.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b){pk=new Set(PRESETS[b.dataset.p][1]);saveF();renderFlow()}});
+fPk.addEventListener("change",e=>{const i=e.target;i.checked?pk.add(i.value):pk.delete(i.value);saveF();renderFlow()});
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(drawEdges,120)});
+/* the edges are measured from layout, so redraw them when print layout starts and ends */
+addEventListener("beforeprint",drawEdges);addEventListener("afterprint",drawEdges);matchMedia("print").addEventListener("change",drawEdges);
+document.fonts&&document.fonts.ready.then(()=>drawEdges());
+
+/* Cheatsheet cards */
+const CARDS=[
+ {s:"matt",h:"Matt Pocock's skills",v:"v1.3.1 · 27 installed",tag:"Starts with an interview, then moves to a written plan, tickets, test-first coding and a two-part review. Built around a GitHub, Linear or local-file issue tracker.",cmd:"/mattpocock-skills:grill-me\n/mattpocock-skills:setup-matt-pocock-skills\n/mattpocock-skills:ask-matt",dl:[["Learn first","<code>/mattpocock-skills:grill-me</code>, <code>/mattpocock-skills:grill-with-docs</code>, <code>/mattpocock-skills:diagnosing-bugs</code>, <code>/mattpocock-skills:tdd</code>, <code>/mattpocock-skills:writing-for-agents</code>"],["Starts on its own","Claude can start <code>/mattpocock-skills:tdd</code>, <code>/mattpocock-skills:diagnosing-bugs</code>, <code>/mattpocock-skills:code-review</code>, <code>/mattpocock-skills:research</code>, <code>/mattpocock-skills:prototype</code>, <code>/mattpocock-skills:pr</code>, <code>/mattpocock-skills:grilling</code>, <code>/mattpocock-skills:domain-modeling</code>, <code>/mattpocock-skills:codebase-design</code>, <code>/mattpocock-skills:wizard</code> and <code>/mattpocock-skills:writing-for-agents</code> without being asked"],["Needs setup","<code>/mattpocock-skills:to-spec</code>, <code>/mattpocock-skills:to-tickets</code>, <code>/mattpocock-skills:implement-spec</code>, <code>/mattpocock-skills:triage</code> and <code>/mattpocock-skills:code-review</code> pause and ask you to run <code>/mattpocock-skills:setup-matt-pocock-skills</code> first"],["Not installed","11 extra or unfinished skills (such as <code>git-guardrails</code>, <code>setup-pre-commit</code> and <code>writing-shape</code>) stay in the repository only"]],warn:"Examples use TypeScript and Jest (web tools). <code>/mattpocock-skills:implement</code> saves a git commit to your current branch without asking. <code>/mattpocock-skills:implement-spec</code> launches extra AI helpers in separate copies of the project folder, which uses up a lot of your AI usage."},
+ {s:"pstack",h:"pstack by poteto",v:"v0.15.51 · Cursor's plugin",tag:"One main command, <code>/pstack:poteto-mode</code>, matches your task to 22 built-in routines and pulls in helper skills and 24 one-rule principles. Nothing runs until you type its command.",cmd:"/pstack:setup-pstack\n/pstack:poteto-mode <goal + a check that can pass or fail>\n/pstack:poteto-help <question>",dl:[["Learn first","<code>/pstack:sharpen</code>, <code>/pstack:reframe</code>, <code>/pstack:in-your-own-words</code>, <code>/pstack:how</code>, <code>/pstack:why</code>, <code>/pstack:benchmark-checklist</code>, <code>/pstack:unslop</code>"],["Principles","<code>/pstack:principle-prove-it-works</code>, <code>/pstack:principle-explain-the-number</code>, <code>/pstack:principle-fix-root-causes</code>, <code>/pstack:principle-attack-the-premise</code>, <code>/pstack:principle-laziness-protocol</code>"],["Routines","investigation, bug fix, performance, hill-climbing, new feature, clean-up, prototype, evaluation, shipping, autonomous run, picking up an old session, and more"],["Subagents","<code>pstack:poteto-agent</code> (handles delegated tasks), <code>pstack:comment-sicko</code> (reviews code comments)"],["Skip","<code>/pstack:make-bot-ui</code>, <code>/pstack:recall</code>, <code>/pstack:automate-me</code> and <code>/pstack:ketchup-video</code>: built for Cursor only, or broken here"]],warn:"Its Autonomy section tells Claude to take outside actions without asking and \"never block on the human\". If you want to approve outward actions yourself, stick to local work you can undo. By default its subagents run Opus 5.5 xhigh; <code>/pstack:setup-pstack</code> lowers that."},
+ {s:"graphify",h:"graphify",v:"graphifyy 0.9.129 · Python package",tag:"Builds a knowledge graph (map) of a project folder. It reads code structure without AI (free), and uses an AI model for documents, PDFs and images. Claude then answers questions from the map instead of searching every file.",cmd:"/graphify .            (in Claude Code)\ngraphify query \"how does X reach Y\"   (terminal)\ngraphify update .      (terminal)",dl:[["Learn first","build a map on a code folder first, then try <code>graphify query</code>, <code>graphify callers</code>, <code>graphify def</code>, <code>graphify chain</code> and <code>graphify explain</code> in a terminal"],["Files created","<code>graphify-out/graph.json</code>, <code>GRAPH_REPORT.md</code>, <code>graph.html</code>"],["Uses more AI","PDF and image folders launch one extra AI helper per ~20 files; video files need Whisper"],["Optional setup","<code>graphify claude install</code> adds instructions to <code>CLAUDE.md</code> and automatic hooks to one project; opt-in"]],warn:"A bug marks PDFs as \"partial\" and re-reads them on every update (it compares a page count with a line-break count). Stick to code folders until the authors fix that. Claude can start this skill on its own for any question about your code, and its instructions are large (55 KB)."},
+ {s:"emil",h:"Emil Kowalski's skills",v:"emil v1.0.0 · 22 skills",tag:"Web screen and animation craft from the creator of Sonner and Vaul. Helps you build, review, audit, trim and stress-test the screens people click on, using React and Motion (web tools) throughout.",cmd:"/emil:ask-emil\n/emil:prototype <one component>\n/emil:break-ui",dl:[["Learn first","<code>/emil:pick-ui-library</code>, <code>/emil:prototype</code>, <code>/emil:break-ui</code>, <code>/emil:emil-design-eng</code>"],["Maintenance","<code>/emil:improve-animations</code> (makes a plan only), <code>/emil:remove-animations</code> (edits code), <code>/emil:review-animations</code> (checks a pull request)"],["Not needed here","<code>/emil:write-swift</code>, <code>/emil:animate-expo</code> and <code>/emil:ask-sonner</code>, unless you build apps with those tools"],["Starts on its own","Claude can start 17 of the 22 skills without being asked, mostly when you mention web screens or animations"]],warn:"None of these help with Python, notebooks or papers. Many checks ask for screen recordings, browser developer tools or a real phone, which Claude Code cannot run by itself. <code>/emil:fix-layout-shift</code> needs Playwright and ffmpeg."},
+ {s:"showme",h:"show-me",v:"v1.0.1 · 1 skill",tag:"A style guide that tells Claude to answer with the smallest picture that fits: plain step-by-step logic (pseudocode), call trees, file trees, component trees, data-shape comparisons, Mermaid diagrams, or a single HTML page.",cmd:"/show-me:show-me how does a run flow from config to results?",dl:[["Use for","seeing how code fits together before writing it, a pull request, a pipeline, or an idea you lost track of"],["Size and trigger","Small (3 KB); only runs when you type its command"],["Works well with","<code>/mattpocock-skills:grill-me</code> before, <code>/mattpocock-skills:implement</code> after, and <code>graphify query</code> for exact facts"]],warn:"When it creates an HTML page, it tries to open it with the Mac <code>open</code> command, which fails on Windows. Ask Claude for the file path instead. Mermaid diagrams appear as plain text in a terminal."}
+];
+document.getElementById("cards").innerHTML=CARDS.map((c,i)=>`<div class="card" data-s="${c.s}"><h3>${c.h}<small>${c.v}</small></h3><p class="tag full-only">${c.tag}</p><div class="copy"><pre><code id="cmd${i}">${esc(c.cmd)}</code></pre><button data-copy="cmd${i}">Copy</button></div><dl class="full-only">${c.dl.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl><p class="warn full-only">${c.warn}</p></div>`).join("");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(!b)return;const t=document.getElementById(b.dataset.copy).textContent;navigator.clipboard.writeText(t).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1500)},()=>{b.textContent="Select and copy"})});
+
+/* Goal picker */
+const GOALS=[
+ {g:"Plan or sharpen an idea",p:[
+  ["matt","/mattpocock-skills:grill-me","Asks you hard questions, one at a time, until the plan is clear. Needs no setup.","/mattpocock-skills:grill-me I want to compare two ways of estimating X from my data. Grill me on the plan.","It can go on for a while; say \"enough, summarise\" when you have what you need."],
+  ["pstack","/pstack:sharpen","Rewrites a vague request into a sharper one before any work starts.","/pstack:sharpen help me clean my survey data","Only runs when you type it."],
+  ["pstack","/pstack:reframe","Finds the words experts in the field use, and nearby fields that solved the same problem.","/pstack:reframe predicting when a room overheats from a few sensors","Works best when Claude can search the web."]]},
+ {g:"Understand code I did not write",p:[
+  ["graphify","/graphify .","Builds a map of the project folder, then answers questions from the map instead of reading every file.","/graphify .   (then ask: where is the output file written?)","Free on code; slow and costly on folders of PDFs or images."],
+  ["showme","/show-me:show-me","Answers with the smallest picture that fits: a call tree, a file tree or a diagram.","/show-me:show-me how does a run go from the config file to the results table?","On Windows ask for the file path if it makes an HTML page; its open command is Mac-only."],
+  ["pstack","/pstack:how","A guided walk through how one part of the code works.","/pstack:how how does the data loader decide which files to read?","Reads a lot of code; fine on a small project."]]},
+ {g:"Fix a bug or a wrong number",p:[
+  ["matt","/mattpocock-skills:diagnosing-bugs","Makes Claude reproduce the problem with one quick command before it changes anything.","/mattpocock-skills:diagnosing-bugs the total energy is 8% higher than last week's run with the same inputs","Can be slow when one run of your code takes minutes."],
+  ["pstack","/pstack:principle-explain-the-number","Before trusting a result, find what limits it and rule out measuring the wrong thing.","/pstack:principle-explain-the-number the new method looks 3x faster. Is that real?","A short rule, not a workflow; pair it with the one above."],
+  ["pstack","/pstack:benchmark-checklist","A checklist for timings and comparisons: repeats, spread, warm-up, same machine.","/pstack:benchmark-checklist check my timing comparison in compare_methods.py","Some commands in it are Linux-only; Claude can swap in Windows ones."]]},
+ {g:"Add a feature, test-first",p:[
+  ["matt","/mattpocock-skills:tdd","Writes one small failing test, makes it pass, then moves to the next. Tests check behaviour, not internals.","/mattpocock-skills:tdd add a function that turns hourly readings into daily averages","Examples are in TypeScript; ask for pytest."],
+  ["matt","/mattpocock-skills:implement","Builds a task with tests and a review, then saves a git commit.","/mattpocock-skills:implement add CSV export to the results page","It commits to the current branch without asking: start a new branch first."]]},
+ {g:"See it as a picture",p:[
+  ["showme","/show-me:show-me","Pseudocode, a tree or a diagram instead of a wall of text.","/show-me:show-me the steps of my pipeline and what each one writes to disk","Mermaid diagrams show as text in the terminal; they render in the desktop app or as HTML."],
+  ["graphify","/graphify .","Also writes graph.html, an interactive map of how files and ideas connect.","/graphify .   then open graphify-out/graph.html","Large folders give a busy map; start with one sub-folder."]]},
+ {g:"Build a demo web page",p:[
+  ["emil","/emil:prototype","Builds 3 to 5 different versions of one screen part, with a switcher to compare them.","/emil:prototype three versions of a results summary card","One part per run; it takes time."],
+  ["emil","/emil:pick-ui-library","Picks a ready-made component library instead of hand-building buttons and menus.","/emil:pick-ui-library I need a date picker and a data table","React-only list; no help for Streamlit or Dash."],
+  ["emil","/emil:break-ui","Feeds the screen worst-case data (long names, empty lists, huge numbers) and reports what breaks.","/emil:break-ui the participants table","Needs a browser to look at the result."]]},
+ {g:"Write or tidy text",p:[
+  ["pstack","/pstack:unslop","Removes typical AI-sounding phrasing from prose meant for people.","/pstack:unslop (then paste the paragraph)","Can flag ordinary technical words like 'surface'; keep the ones you mean."],
+  ["pstack","/pstack:technical-writing","Rules for READMEs, guides and pull request descriptions.","/pstack:technical-writing rewrite README.md so a new student can run the code","Not for papers; ignore its tab-indent rule for Python."],
+  ["matt","/mattpocock-skills:writing-for-agents","Keeps CLAUDE.md files and your own skills short and clear.","/mattpocock-skills:writing-for-agents tidy my CLAUDE.md","For instructions to AI only; its compressed style hurts human-facing text."]]},
+ {g:"Check work before sharing it",p:[
+  ["matt","/mattpocock-skills:code-review","Two independent checks of your changes: do they follow the project's rules, and do they do what was asked.","/mattpocock-skills:code-review since main","Starts two extra AI helpers; asks for setup if no tracker is configured."],
+  ["pstack","/pstack:principle-prove-it-works","Check the real result (run it, open the file), not just that the code compiles.","/pstack:principle-prove-it-works the export feature","A rule, not a workflow."],
+  ["pstack","/pstack:blast-radius","For a small-looking change: what else could it break, proven by running code.","/pstack:blast-radius my change to the unit conversion","Most useful on bigger projects."]]}
+];
+const goalsEl=document.getElementById("goals"),picksEl=document.getElementById("picks");
+const showGoal=i=>{
+ goalsEl.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",i==j));
+ picksEl.innerHTML=GOALS[i].p.map(([s,c,w,ex,care])=>`<div class="pick" data-s="${s}"><div class="where">${SETS[s]}</div><div class="cmdrow"><code class="cp">${esc(c)}</code></div><div>${esc(w)}</div><div class="ex"><span>Example: type or paste this</span><code class="cp" data-full="1">${esc(ex)}</code></div><div class="care">${esc(care)}</div></div>`).join("");
+ try{localStorage.setItem("skills-goal",i)}catch(e){}
+};
+goalsEl.innerHTML=GOALS.map((g,i)=>`<button type="button" data-g="${i}">${g.g}</button>`).join("");
+goalsEl.addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b)showGoal(+b.dataset.g)});
+let g0=0;try{g0=+(localStorage.getItem("skills-goal")||0)||0}catch(e){}
+showGoal(g0<GOALS.length?g0:0);
+document.getElementById("goaltab").innerHTML=GOALS.map(g=>`<tr><th scope="row">${esc(g.g)}</th><td>${g.p.map(p=>`<code class="cp">${esc(p[1])}</code>`).join(" ")}</td></tr>`).join("");
+
+/* Click any command to copy it */
+const toast=document.createElement("div");toast.id="toast";toast.setAttribute("role","status");document.body.append(toast);
+let tt;const say=m=>{toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),1800)};
+const CMD=/^(\/[\w.:-]+( \.)?|graphify [\w-]+)/;
+const markCodes=()=>document.querySelectorAll("main code:not(.cp)").forEach(c=>{if(CMD.test(c.textContent.trim()))c.classList.add("cp")});
+document.addEventListener("click",e=>{const c=e.target.closest("code.cp");if(!c)return;e.stopPropagation();
+ const t=c.dataset.full?c.textContent.replace(/\s+\(then.*$/,"").replace(/\s{2,}then .*$/,"").trim():(c.textContent.trim().match(CMD)||[c.textContent])[0];
+ const ok=()=>{say("Copied: "+t+"  (paste it into Claude Code)");c.classList.add("copied");setTimeout(()=>c.classList.remove("copied"),1200)};
+ const fallback=()=>{let done=false;try{const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;opacity:0;top:0";document.body.append(ta);ta.select();done=document.execCommand("copy");ta.remove()}catch(err){}
+  if(done)return ok();const r=document.createRange();r.selectNodeContents(c);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);say("Selected. Press Ctrl+C to copy.")};
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(ok,fallback)},true);
+const cpKeys=()=>document.querySelectorAll("main code.cp:not([tabindex]):not(pre code)").forEach(c=>{c.tabIndex=0;c.setAttribute("role","button")});
+new MutationObserver(cpKeys).observe(document.querySelector("main"),{childList:true,subtree:true});
+document.addEventListener("keydown",e=>{const c=e.target.closest?.("code.cp");if(c&&(e.key=="Enter"||e.key==" ")){e.preventDefault();c.click()}});
+
+/* Mark the section in view in the nav */
+const nav=document.querySelector("nav.scroll"),navLinks=[...nav.querySelectorAll("a")];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{const a=navLinks.find(x=>x.hash=="#"+e.target.id);if(!e.isIntersecting){a.removeAttribute("aria-current");return}
+ navLinks.forEach(x=>x==a?x.setAttribute("aria-current","true"):x.removeAttribute("aria-current"));
+ if(nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}),{rootMargin:"-40% 0px -55% 0px"});
+navLinks.forEach(a=>spy.observe(document.querySelector(a.hash)));
+
+/* Verdict */
+const GOOD=[
+ "The interview skills (Matt's <code>grill-me</code> family) give the best value for research. They need no setup and help with a study design, paper outline, demo or hackathon idea.",
+ "Matt's <code>diagnosing-bugs</code> and <code>tdd</code>, along with pstack's <code>prove-it-works</code>, <code>explain-the-number</code> and <code>fix-root-causes</code>, tackle the costliest mistakes in research code: guessed fixes, tests that only check themselves, and unexplained numbers.",
+ "<code>show-me</code> is small, works with any programming language, and only runs when you type its command. It fits every kind of work in this review.",
+ "Running <code>graphify</code> on a code repository is cheap because it reads code structure without an AI model. Its short lookups (<code>def</code>, <code>callers</code>, <code>chain</code>) save repeated searching in a large project.",
+ "Emil's <code>pick-ui-library</code>, <code>prototype</code> and <code>break-ui</code> prevent the most common demo failures: building basic screen parts from scratch, sticking with one untested layout, and screens that break on real data."
+];
+const WATCH=[
+ "Built for web teams: most of Matt's examples and all of Emil's assume TypeScript, React, GitHub and pnpm (web tools). Python notebooks, rounding tolerances and random simulations are barely covered.",
+ "Too much process for short tasks: Matt's full chain (<code>setup</code> → <code>to-spec</code> → <code>to-tickets</code> → <code>implement-spec</code> → <code>retro</code>) and <code>poteto-mode</code>'s routines are built for teams. On a two-day task they cost more time than they save.",
+ "Hidden usage costs: <code>code-review</code> starts 2 subagents, <code>implement-spec</code> starts one subagent per task plus mergers and reviewers, <code>graphify</code> starts one per ~20 documents, and pstack's panels run three AI models. Each helper uses up more of your AI usage.",
+ "Acting without asking: pstack's <code>poteto-mode</code> allows outside actions without asking, and Matt's <code>implement</code> saves git commits without asking. Keep both on separate branches and local work only.",
+ "Heavy skills loading on their own: <code>graphify</code> (55 KB), <code>emil-design-eng</code> (28 KB) and 17 Emil skills can start without being asked. If chats feel heavy, turn off the Emil plugin outside web work: <code>claude plugin disable emil@emilkowalski</code>.",
+ "Gemini's reviews overstated what breaks on Windows. On Windows, Claude Code runs Mac/Linux-style commands through Git Bash, so <code>$(cat …)</code> and <code>chmod</code> still work. The real Windows failures are the Mac <code>open</code> command (in <code>show-me</code>) and tools that need a phone, Safari or Xcode."
+];
+document.getElementById("good").innerHTML=GOOD.map(x=>`<li>${x}</li>`).join("");
+document.getElementById("watch").innerHTML=WATCH.map(x=>`<li>${x}</li>`).join("");
+const CLASH=[
+ ["Test-first coding","<code>tdd</code>","<code>tdd</code>","—","Matt's <code>tdd</code> (Claude can start it on its own); pstack's only inside <code>poteto-mode</code>"],
+ ["Quick prototype","<code>prototype</code> (HTML/JS logic or screen variants)","<code>poteto-mode</code> prototype routine","<code>emil:prototype</code> (screen variants with a switcher)","Emil for web screens, Matt for logic, pstack only inside <code>poteto-mode</code>"],
+ ["Code review","<code>code-review</code> (standards and written plan)","<code>no-comments</code>, <code>blast-radius</code>, <code>interrogate</code>","built-in <code>/code-review</code>, <code>engineering:code-review</code>","Built-in review for bugs; Matt's when a written plan exists"],
+ ["Learning a topic","<code>teach</code> (keeps a folder you return to)","<code>teach</code>, <code>how</code>, <code>why</code>","—","Matt's <code>teach</code> for an ongoing study folder; pstack <code>how</code>/<code>why</code> inside a repository"],
+ ["Cleaning up writing","<code>writing-for-agents</code> (AI instruction files)","<code>unslop</code>, <code>technical-writing</code>","—","<code>unslop</code> for human readers; <code>writing-for-agents</code> for <code>CLAUDE.md</code> and skills"],
+ ["Visual explanations","—","<code>show-me-your-work</code> (long runs)","<code>show-me</code>, <code>graphify explain</code>","<code>show-me</code>"]
+];
+document.getElementById("clash").innerHTML=CLASH.map(r=>`<tr>${r.map((c,i)=>`<td>${c}</td>`).join("")}</tr>`).join("");
+
+/* Install notes */
+document.getElementById("inst").innerHTML=[
+ "<code>mattpocock-skills@claude-plugins-official</code> version 1.3.1 (installed for your user account across all projects)",
+ "<code>pstack@cursor-plugins</code> version 0.15.51, from the <code>cursor/plugins</code> catalogue; automatic updates are off for third-party catalogues",
+ "<code>show-me@skills</code> version 1.0.1, from the <code>humanlayer/skills</code> catalogue (listed as \"skills\")",
+ "<code>emil@emilkowalski</code> version 1.0.0, from the <code>emilkowalski/skills</code> catalogue",
+ "<code>graphify</code> version 0.9.129: installed with <code>pip install graphifyy</code> (Python 3.10 or newer), skill saved at <code>~/.claude/skills/graphify</code>, one section added to <code>~/.claude/CLAUDE.md</code>"
+].map(x=>`<li>${x}</li>`).join("");
+document.getElementById("local").innerHTML=[
+ "If plain <code>graphify</code> commands such as <code>graphify query</code> are not found on Windows, make sure the folder holding the <code>graphify</code> launcher is on your PATH, which <code>pip</code> or <code>pipx</code> install normally sets up. Gemini flagged those calls as broken; once the launcher is found, they work.",
+ "Known bug: <code>graphify</code>'s PDF check (around line 390 of <code>SKILL.md</code>) marks every PDF as incomplete. Report it to the authors or avoid PDF folders.",
+ "Known bug: when <code>show-me</code> builds an HTML page, it calls the Mac <code>open</code> command. On Windows, ask Claude for the file path instead, or use <code>start</code>.",
+ "Optional setup: <code>/pstack:setup-pstack</code> (to pick lighter AI models) and <code>/mattpocock-skills:setup-matt-pocock-skills</code> (once per repository, only where you want the issue-tracker workflow)."
+].map(x=>`<li>${x}</li>`).join("");
+
+/* Table */
+let DATA=[];const tb=document.getElementById("tb");const open=new Set();
+const md=x=>esc(x).replace(/`([^`]+)`/g,"<code>$1</code>");
+const SHORT=["Research","Code","Demo","Hack","Prod","Docs"];
+const sc=n=>`<span class="sc h${n}" role="img" aria-label="${n} of 3">${n}</span>`;
+const PREFIX={matt:"/mattpocock-skills:",pstack:"/pstack:",emil:"/emil:",showme:"/show-me:"};
+const cmdOf=r=>r.set=="graphify"?(r.name=="build"?"/graphify .":r.name.startsWith("--")?"/graphify . "+r.name.split(" ")[0]:"graphify "+r.name.split(" ")[0]):r.installed?PREFIX[r.set]+r.name:"";
+let ctx=-1;
+const ctxbar=document.getElementById("ctxbar");
+ctxbar.innerHTML=`<button type="button" data-c="-1">A to Z</button>`+CTX.map((c,i)=>`<button type="button" data-c="${i}">${c}</button>`).join("");
+const setCtx=c=>{ctx=c;ctxbar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.c==c));document.querySelectorAll("#skills thead th.c").forEach((th,i)=>th.classList.toggle("hl",i==c));try{localStorage.setItem("skills-ctx",c)}catch(e){};render()};
+ctxbar.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b)setCtx(+b.dataset.c)});
+const render=()=>{
+ const s=fSet.value,v=fV.value,q=fQ.value.trim().toLowerCase(),p=fP.value,c=ctx;
+ const cf=fC.value,grp=fG.value=="1",quick=isQuick();
+ let rows=DATA.filter(r=>(!cf||r.cat==cf)&&(!s||r.set==s)&&(!v||r.verdict==v)&&(p=="1"||!r.principle)&&(!q||(r.name+" "+(r.plain||"")+" "+r.what+" "+r.con.join(" ")).toLowerCase().includes(q)));
+ const CORD=Object.keys(CATS);const base=c<0?(a,b)=>a.set.localeCompare(b.set)||a.name.localeCompare(b.name):(a,b)=>b.fit[c]-a.fit[c]||(a.verdict=="KEEP-CORE"?-1:0)-(b.verdict=="KEEP-CORE"?-1:0)||a.name.localeCompare(b.name);
+ rows.sort(grp?(a,b)=>CORD.indexOf(a.cat)-CORD.indexOf(b.cat)||base(a,b):base);
+ document.getElementById("count").textContent=`${rows.length} of ${DATA.length} skills`+(c<0?"":` · best for ${CTX[c].toLowerCase()} first`);
+ let last="";
+ tb.innerHTML=rows.map(r=>{const gh=grp&&r.cat!=last?(last=r.cat,`<tr class="grp"><td colspan="9">${CATS[r.cat].n}<small>${CATS[r.cat].d} · ${rows.filter(x=>x.cat==r.cat).length} skills</small></td></tr>`):"";const id=r.set+"/"+r.name,cmd=cmdOf(r);return gh+`<tr class="row"${quick?"":` tabindex="0" aria-expanded="${open.has(id)}"`} data-id="${esc(id)}"><td><span class="nm" data-s="${r.set}">${esc(r.name)}${r.installed?"":" <small>(not installed)</small>"}<br><small>${SETS[r.set]}</small>${grp?"":`<br><span class="catpill">${CATS[r.cat].n}</span>`}<span class="sum">${md(r.plain||r.what)}</span></span></td><td><span class="v ${esc(r.verdict)}">${esc(r.verdict)}</span></td>${r.fit.map((n,i)=>`<td class="c${i==c?" hl":""}" data-l="${SHORT[i]}">${sc(n)}</td>`).join("")}<td class="hide-s full-only">${md(r.plain||r.what)}</td></tr>`+(open.has(id)?`<tr class="det full-only"><td colspan="9"><div class="g"><div>${r.plain?`<h4>In plain words</h4><p><b>${md(r.plain)}</b></p>`:""}${cmd?`<h4>Command</h4><p><code class="cp">${esc(cmd)}</code> <span class="note">click to copy</span></p>`:""}<h4>What it does and when</h4><p>${md(r.what)}</p><p>${md(r.when)}</p><h4>Verdict</h4><p>${md(r.reason)}</p></div><div><h4>Strengths</h4><ul>${r.pro.map(x=>`<li>${md(x)}</li>`).join("")}</ul><h4>Weaknesses</h4><ul>${r.con.map(x=>`<li>${md(x)}</li>`).join("")}</ul>${r.note?`<h4>Checked by Claude</h4><p>${md(r.note)}</p>`:""}${r.pairs.length?`<h4>Works well with</h4><p>${r.pairs.map(esc).join(", ")}</p>`:""}</div><div><h4>Fit for each kind of work</h4><div class="fitlist">${r.fit.map((n,i)=>`<span>${sc(n)}</span><span><b>${CTX[i]}</b> · ${md(r.why[i])}</span>`).join("")}</div></div></div></td></tr>`:"");}).join("");
+};
+const toggle=tr=>{if(isQuick())return;const id=tr.dataset.id;open.has(id)?open.delete(id):open.add(id);render()};
+tb.addEventListener("click",e=>{const tr=e.target.closest("tr.row");if(tr)toggle(tr)});
+tb.addEventListener("keydown",e=>{const tr=e.target.closest("tr.row");if(tr&&(e.key=="Enter"||e.key==" ")){e.preventDefault();toggle(tr)}});
+const catgrid=document.getElementById("catgrid");
+const renderCats=()=>{const cf=fC.value;
+ catgrid.innerHTML=`<thead><tr><th>Purpose</th>${SHORT.map((x,i)=>`<th title="${CTX[i]}">${x}</th>`).join("")}<th>Skills</th></tr></thead><tbody>`+Object.entries(CATS).map(([k,c])=>{const rs=DATA.filter(r=>r.cat==k);
+  return `<tr class="cr" tabindex="0" data-cat="${k}" aria-pressed="${cf==k}"><td><span class="cn">${c.n}</span><br><span class="cd">${c.d}</span></td>${CTX.map((_,i)=>{const avg=rs.reduce((t,r)=>t+r.fit[i],0)/rs.length,n3=rs.filter(r=>r.fit[i]==3).length;return `<td><span class="sc h${Math.round(avg)}" role="img" aria-label="average ${avg.toFixed(1)}">${avg.toFixed(1)}</span><span class="str">${n3} strong</span></td>`}).join("")}<td>${rs.length}</td></tr>`}).join("")+"</tbody>"};
+const pickCat=k=>{fC.value=fC.value==k?"":k;renderCats();render();document.getElementById("count").scrollIntoView({block:"start"})};
+catgrid.addEventListener("click",e=>{const tr=e.target.closest("tr.cr");if(tr)pickCat(tr.dataset.cat)});
+catgrid.addEventListener("keydown",e=>{const tr=e.target.closest("tr.cr");if(tr&&(e.key=="Enter"||e.key==" ")){e.preventDefault();pickCat(tr.dataset.cat)}});
+const fC=document.getElementById("fC"),fG=document.getElementById("fG");
+fC.innerHTML+=Object.entries(CATS).map(([k,c])=>`<option value="${k}">${c.n}</option>`).join("");
+fC.addEventListener("change",()=>{renderCats();render()});fG.addEventListener("change",render);
+const fSet=document.getElementById("fSet"),fV=document.getElementById("fV"),fQ=document.getElementById("fQ"),fP=document.getElementById("fP");
+[fSet,fV,fP].forEach(el=>el.addEventListener("change",render));fQ.addEventListener("input",render);
+let c0=-1;try{c0=+(localStorage.getItem("skills-ctx")??-1);if(isNaN(c0)||c0>5)c0=-1}catch(e){}
+
+/* Full or Quick view: the <head> script sets <html data-view> from the URL, then localStorage */
+const viewSw=document.getElementById("viewSw");
+const showView=()=>viewSw.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view==document.documentElement.dataset.view));
+viewSw.addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(!b)return;const v=b.dataset.view;
+ document.documentElement.dataset.view=v;showView();
+ try{localStorage.setItem("skills-view",v)}catch(err){}
+ try{const u=new URL(location.href);u.searchParams.set("view",v);history.replaceState(history.state,"",u)}catch(err){}
+ if(DATA.length)render();requestAnimationFrame(drawEdges)});
+showView();
+markCodes();cpKeys();
+Promise.all([fetch("data.json").then(r=>r.json()),fetch("flows.json").then(r=>r.json()).catch(()=>({}))]).then(([d,f])=>{DATA=d;FLOWS=f;renderFlow();renderCats();setCtx(c0)}).catch(()=>{document.getElementById("count").textContent="The review data did not load."});
+}
+</script>
+</body>
+</html>
