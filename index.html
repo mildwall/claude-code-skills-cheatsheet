@@ -106,9 +106,17 @@ button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border
 .pk label:has(input:checked) i::after{content:"";position:absolute;left:3px;top:0;width:4px;height:8px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .pk label:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
 .fwrap{overflow-x:auto;width:min(100vw - 32px,1720px);margin-left:calc(50% - min(50vw - 16px,860px));padding:0 var(--s1)}
-.fstage{position:relative;padding:var(--s2) 2px 70px;min-width:min-content}
+.fzoom{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 var(--s2)}
+.fzoom button{min-height:40px;min-width:44px;border-radius:var(--pill);font-size:var(--fs-ui);padding:0 12px}
+.fzoom button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.fzoom output{min-width:48px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;font-size:var(--fs-ui)}
+.fzhint{font-size:var(--fs-xs);color:var(--mute);margin-left:6px}
+.fview{position:relative;overflow-x:auto;overflow-y:hidden;border:1px solid var(--line);border-radius:var(--r3);background:var(--raised);touch-action:pan-x pan-y}
+.fview.pan{cursor:grab}.fview.drag{cursor:grabbing;user-select:none}
+.fsizer{position:relative;margin:0 auto}
+.fstage{position:absolute;left:0;top:0;width:max-content;transform-origin:0 0;padding:var(--s4) var(--s4) 70px}
 #fsvg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.fgrid{position:relative;z-index:1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(158px,1fr);gap:clamp(48px,5.5vw,88px)}
+.fgrid{position:relative;z-index:1;display:grid;grid-auto-flow:column;grid-auto-columns:190px;gap:78px}
 .fcol h4{margin:0 0 var(--s3);font-size:var(--fs-xs);font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
 .fcol .stack{display:flex;flex-direction:column;gap:36px}
 .fn{position:relative;border:1px solid var(--line);border-radius:var(--r3);padding:var(--s2) var(--s3) 10px;background:var(--raised);box-shadow:var(--sh-1);cursor:pointer;transition:box-shadow var(--dur) var(--ease),border-color var(--dur) var(--ease),background-color var(--dur) var(--ease)}
@@ -152,6 +160,10 @@ button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border
 @keyframes rise{from{opacity:0;transform:translateY(6px)}}
 @media screen and (max-width:760px){
  .fgrid{grid-auto-flow:row;grid-auto-columns:auto;gap:var(--s5)}
+ .fzoom{display:none}
+ .fview{overflow:visible;border:0;background:none}
+ .fsizer{width:auto!important;height:auto!important}
+ .fstage{position:static;transform:none!important;width:auto;padding:0 0 var(--s4)}
  #fsvg,.elab{display:none}
  .fcol .stack{gap:10px}
  .fn .nx{display:block;font-size:var(--fs-xs);color:var(--mute);margin-top:6px;line-height:1.45}
@@ -285,7 +297,6 @@ html[data-view=quick] h1{font-size:var(--fs-xl);max-width:none}
 html[data-view=quick] .kpis{margin-top:var(--s4)}
 html[data-view=quick] .sum{display:block}
 html[data-view=quick] tr.row{cursor:auto}
-@media screen and (min-width:761px){html[data-view=quick] .fgrid{grid-auto-columns:minmax(130px,1fr);gap:clamp(36px,4vw,88px)}}
 @page{size:A4 landscape;margin:10mm}
 @media print{
  :root{color-scheme:light;print-color-adjust:exact;-webkit-print-color-adjust:exact;--shadow:transparent;--gutter:12px;
@@ -300,8 +311,8 @@ html[data-view=quick] tr.row{cursor:auto}
  .card,.fstage,.fcol,tr,.box,.fdet{break-inside:avoid}
  .sum{display:block}
  .fwrap{width:auto;margin-left:0;padding:0;overflow:visible}
- .fgrid{grid-auto-columns:minmax(0,1fr);gap:36px}
- .fcol .stack{gap:18px}
+ .fzoom{display:none!important}
+ .fview{border:0;overflow:visible}
  .fn code{overflow-wrap:anywhere}
  .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
  th,td{padding:3px 4px}
@@ -359,7 +370,7 @@ html[data-view=quick] tr.row{cursor:auto}
 </div>
 <p class="note" id="fIntro"></p>
 <p class="note print-only" id="fCap"></p>
-<div class="fwrap"><div class="fstage" id="fstage"><svg id="fsvg" aria-hidden="true"></svg><div class="fgrid" id="fgrid"><p>Loading the flowchart…</p></div></div></div>
+<div class="fwrap"><div class="fzoom" role="toolbar" aria-label="Flowchart zoom"><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="fit" aria-pressed="true">Fit</button><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="100">100%</button><output id="fzpct" aria-live="polite">100%</output><span class="fzhint">Ctrl + scroll to zoom · drag to move</span></div><div class="fview" id="fview"><div class="fsizer" id="fsizer"><div class="fstage" id="fstage"><svg id="fsvg" aria-hidden="true"></svg><div class="fgrid" id="fgrid"><p>Loading the flowchart…</p></div></div></div></div></div>
 <div class="fdet" id="fdet" aria-live="polite"></div>
 <div class="fskip" id="fskip"></div>
 <h3 class="full-only">Shortcuts from any step</h3>
@@ -493,11 +504,11 @@ const renderFlow=()=>{
  const cols=[...new Set(F.nodes.map(n=>n.col))].sort((a,b)=>a-b);
  fgrid.innerHTML=cols.map(c=>`<div class="fcol"><h4>${c+1} · ${STAGES[c]}</h4><div class="stack">${F.nodes.filter(n=>n.col==c).map(nodeHTML).join("")}</div></div>`).join("");
  document.getElementById("fskip").innerHTML=F.skip&&F.skip.length?`<b>Tempting, but skip for ${CTX[fw].toLowerCase()}:</b> `+F.skip.map(([s,n,why])=>{const r=rowOf(s,n);return `<span class="chip avoid" data-s="${s}" title="${esc(why)}"><code>${esc(r?cmdOf(r):n)}</code></span><span class="note">${esc(why)}</span> `}).join(" · "):"";
- renderDet();requestAnimationFrame(drawEdges)};
+ renderDet();queueRelayout()};
 const drawEdges=()=>{const F=FL();fstage.querySelectorAll(".elab").forEach(x=>x.remove());
  if(!F||matchMedia("screen and (max-width:760px)").matches){fsvg.innerHTML="";return}
- const g=fstage.getBoundingClientRect(),colOf=id=>byId(id).col;
- const bx=id=>{const r=fgrid.querySelector(`[data-id="${id}"]`).getBoundingClientRect();return {l:r.left-g.left,r:r.right-g.left,t:r.top-g.top,b:r.bottom-g.top,cx:(r.left+r.right)/2-g.left,cy:(r.top+r.bottom)/2-g.top}};
+ const g=fstage.getBoundingClientRect(),k=g.width/fstage.offsetWidth||1,colOf=id=>byId(id).col;
+ const bx=id=>{const r=fgrid.querySelector(`[data-id="${id}"]`).getBoundingClientRect();return {l:(r.left-g.left)/k,r:(r.right-g.left)/k,t:(r.top-g.top)/k,b:(r.bottom-g.top)/k,cx:((r.left+r.right)/2-g.left)/k,cy:((r.top+r.bottom)/2-g.top)/k}};
  let html=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--edge)"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--coral)"/></marker></defs>`;
  const labs=[];
  F.edges.forEach(([a,b,l],i)=>{const A=bx(a),B=bx(b),ca=colOf(a),cb=colOf(b);let d,back=false,t=.5;
@@ -508,7 +519,7 @@ const drawEdges=()=>{const F=FL();fstage.querySelectorAll(".elab").forEach(x=>x.
   else{const low=Math.max(A.b,B.b)+46;d=`M${A.cx},${A.b} C${A.cx},${low} ${B.cx},${low} ${B.cx},${B.b+2}`;back=true}
   html+=`<path class="fe${back?" back":""}" data-a="${a}" data-b="${b}" id="fe${i}" d="${d}" marker-end="url(#${back?"ahb":"ah"})"/>`;
   if(l)labs.push([i,l,back,a,b,t])});
- fsvg.setAttribute("width",fstage.scrollWidth);fsvg.setAttribute("height",fstage.scrollHeight);fsvg.innerHTML=html;
+ fsvg.setAttribute("width",fstage.offsetWidth);fsvg.setAttribute("height",fstage.offsetHeight);fsvg.innerHTML=html;
  const GAP=parseFloat(getComputedStyle(fgrid).columnGap)||80;
  labs.forEach(([i,l,back,a,b,t])=>{const p=document.getElementById("fe"+i),L=p.getTotalLength();let pt=p.getPointAtLength(L*t);
   if(!back&&colOf(b)>colOf(a)){const X=bx(b).l-GAP/2;let lo=0,hi=L;for(let k=0;k<24;k++){const m=(lo+hi)/2;p.getPointAtLength(m).x<X?lo=m:hi=m}pt=p.getPointAtLength(lo)}
@@ -535,10 +546,39 @@ fdet.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){fs
 fWork.addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(b){fw=+b.dataset.w;fsel=null;saveF();renderFlow()}});
 fPre.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b){pk=new Set(PRESETS[b.dataset.p][1]);saveF();renderFlow()}});
 fPk.addEventListener("change",e=>{const i=e.target;i.checked?pk.add(i.value):pk.delete(i.value);saveF();renderFlow()});
-let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(drawEdges,120)});
-/* the edges are measured from layout, so redraw them when print layout starts and ends */
-addEventListener("beforeprint",drawEdges);addEventListener("afterprint",drawEdges);matchMedia("print").addEventListener("change",drawEdges);
-document.fonts&&document.fonts.ready.then(()=>drawEdges());
+/* Zoom: the chart keeps one natural layout and is scaled as a whole, so arrows never drift.
+   fz is null for "fit to width", or a fixed scale the reader chose. Print always fits. */
+const fview=document.getElementById("fview"),fsizer=document.getElementById("fsizer"),fzpct=document.getElementById("fzpct"),fzoom=document.querySelector(".fzoom");
+const ZSTEPS=[.4,.5,.6,.7,.8,.9,1,1.15,1.3,1.5,1.75,2];
+let fz=null;
+const listMode=()=>matchMedia("screen and (max-width:760px)").matches;
+const fitScale=()=>Math.min(1,Math.max(.3,(fview.clientWidth-2)/fstage.offsetWidth));
+const curScale=()=>matchMedia("print").matches||fz==null?fitScale():fz;
+const applyZoom=()=>{if(listMode()){fstage.style.transform="";fsizer.style.width=fsizer.style.height="";return}
+ const sc=curScale(),W=fstage.offsetWidth,H=fstage.offsetHeight;
+ fstage.style.transform=`scale(${sc})`;fsizer.style.width=W*sc+"px";fsizer.style.height=H*sc+"px";
+ fzpct.textContent=Math.round(sc*100)+"%";fview.classList.toggle("pan",W*sc>fview.clientWidth+1);
+ fzoom.querySelector('[data-z="fit"]').setAttribute("aria-pressed",fz==null)};
+const zoomTo=(z,mx)=>{const old=curScale();fz=Math.min(2,Math.max(.3,z));if(Math.abs(fz-fitScale())<.005)fz=null;
+ const x=mx??fview.clientWidth/2,px=(fview.scrollLeft+x)/old;applyZoom();fview.scrollLeft=px*curScale()-x};
+fzoom.addEventListener("click",e=>{const b=e.target.closest("[data-z]");if(!b)return;const c=curScale(),k=b.dataset.z;
+ if(k=="fit"){fz=null;applyZoom();fview.scrollLeft=0}else if(k=="100")zoomTo(1);
+ else if(k=="in")zoomTo(ZSTEPS.find(z=>z>c+.01)??2);else zoomTo([...ZSTEPS].reverse().find(z=>z<c-.01)??.3)});
+fview.addEventListener("wheel",e=>{if(!(e.ctrlKey||e.metaKey)||listMode())return;e.preventDefault();
+ const r=fview.getBoundingClientRect();zoomTo(curScale()*Math.exp(-e.deltaY*.0015),e.clientX-r.left)},{passive:false});
+let drag=null,dragged=false;
+fview.addEventListener("pointerdown",e=>{if(e.pointerType!="mouse"||e.button!=0||!fview.classList.contains("pan"))return;drag={x:e.clientX,y:e.clientY,l:fview.scrollLeft};dragged=false});
+addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!dragged&&Math.hypot(dx,dy)<5)return;
+ dragged=true;fview.classList.add("drag");fview.scrollLeft=drag.l-dx;scrollBy(0,-(dy));drag.y=e.clientY});
+addEventListener("pointerup",()=>{drag=null;fview.classList.remove("drag")});
+fview.addEventListener("click",e=>{if(dragged){e.stopPropagation();e.preventDefault();dragged=false}},true);
+const relayout=()=>{applyZoom();drawEdges()};
+/* refit whenever the chart or its frame changes size (data load, view switch, scrollbar, window) */
+let rq=0;const queueRelayout=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;relayout()})};
+new ResizeObserver(queueRelayout).observe(fstage);new ResizeObserver(queueRelayout).observe(fview);
+/* print uses the page width, so refit and redraw when print layout starts and ends */
+addEventListener("beforeprint",relayout);addEventListener("afterprint",relayout);matchMedia("print").addEventListener("change",relayout);
+document.fonts&&document.fonts.ready.then(relayout);
 
 /* Cheatsheet cards */
 const CARDS=[
@@ -707,7 +747,7 @@ viewSw.addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(!
  document.documentElement.dataset.view=v;showView();
  try{localStorage.setItem("skills-view",v)}catch(err){}
  try{const u=new URL(location.href);u.searchParams.set("view",v);history.replaceState(history.state,"",u)}catch(err){}
- if(DATA.length)render();requestAnimationFrame(drawEdges)});
+ if(DATA.length)render();queueRelayout()});
 showView();
 markCodes();cpKeys();
 Promise.all([fetch("data.json").then(r=>r.json()),fetch("flows.json").then(r=>r.json()).catch(()=>({}))]).then(([d,f])=>{DATA=d;FLOWS=f;renderFlow();renderCats();setCtx(c0)}).catch(()=>{document.getElementById("count").textContent="The review data did not load."});
